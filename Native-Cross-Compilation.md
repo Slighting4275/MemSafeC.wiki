@@ -1,0 +1,18 @@
+# Native From-Scratch Cross-Compilation
+
+MemSafeC includes a built-in native backend (`--backend=native`) and three concrete cross-linkers with zero dependency on LLVM, `zig cc`, MinGW, `osxcross`, external assemblers, or external linkers.
+
+## Supported Targets (`--target=<triple>`)
+
+| Target Triple | Data Model | `long` | `wchar_t` | `char` Signed | Calling Conv | Page Size | Format |
+|---|---|---:|---:|---|---|---:|---|
+| `x86_64-linux-gnu` | LP64 | 8 | 4 | signed | SysV AMD64 | 4 KB | ELF64 |
+| `aarch64-linux-gnu` | LP64 | 8 | 4 | unsigned | AAPCS64 | 4 KB | ELF64 |
+| `x86_64-windows-msvc` | LLP64 | 4 | 2 | signed | Win64 (+32B shadow) | 4 KB | PE32+ |
+| `aarch64-macos` | LP64 | 8 | 4 | signed | Apple AAPCS64 | 16 KB | Mach-O 64 PIE |
+| `x86_64-macos` | LP64 | 8 | 4 | signed | SysV AMD64 | 4 KB | Mach-O 64 PIE |
+
+## Backend Highlights
+- **ELF64 (`link_elf.c`):** Emits runnable Linux `x86_64` and `aarch64` executables (including `--static-syscall` Linux CRT mode, verified natively and under `qemu-aarch64`).
+- **PE32+ (`link_pe.c`):** Emits Windows x64 `.exe` binaries with `mainCRTStartup`, `.idata` importing `kernel32.dll` (`ExitProcess`) & `ucrtbase.dll` (`puts`, `malloc`, `free`), `.pdata`/`.xdata` `RUNTIME_FUNCTION` unwind tables, and inline 4 KB `__chkstk` stack probes for frames > 4096 bytes.
+- **Mach-O 64 (`link_macho.c` + `sha256.c`):** Emits macOS 12+ PIE executables with `__PAGEZERO`, `__TEXT`, `__LINKEDIT`, `LC_DYLD_CHAINED_FIXUPS`, `LC_DYLD_EXPORTS_TRIE`, and a built-in FIPS 180-4 SHA-256 ad-hoc `LC_CODE_SIGNATURE` (`CS_ADHOC | CS_LINKER_SIGNED`).
