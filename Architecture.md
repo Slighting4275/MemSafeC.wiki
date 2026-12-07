@@ -7,11 +7,11 @@ MemSafeC (`safec23`) is structured as strictly decoupled passes written in ISO C
 3. **Semantic Analysis (`src/sema/`):** Target-driven struct layout engine (`layout.c`, computing interior/tail/recursive padding) and type/safe-mode checker (`typeck.c`).
 4. **CFG MIR (`src/mir/`):** Lowering to basic blocks with field-level `ScMirPlace` disjointness, strict left-to-right call evaluation, two-phase borrows, path-sensitive null/tag assumptions, and deterministic drop insertion.
 5. **Static Safety Engine (`src/check/`):**
-   - `moveck.c` — Kildall fixed-point definite initialization and move/drop checking
-   - `borrowck.c` — Rule-based forward **Polonius** NLL borrow checker + arena region containment
-   - `flowck.c` — Path-sensitive `_Nullable` and tagged-union active-tag narrowing
-   - `vrp.c` — Constant-interval & symbolic loop bounds-check eliminator
-   - `threadck.c` — Structural `Send`/`Sync` and `[[sc::guarded_by]]` lock checking
+   - `moveck.c`: Kildall fixed-point definite initialization and move/drop checking
+   - `borrowck.c`: Rule-based forward **Polonius** NLL borrow checker + arena region containment
+   - `flowck.c`: Path-sensitive `_Nullable` and tagged-union active-tag narrowing
+   - `vrp.c`: Constant-interval & symbolic loop bounds-check eliminator
+   - `threadck.c`: Structural `Send`/`Sync` and `[[sc::guarded_by]]` lock checking
 6. **Dual Backends:**
    - **Backend A (`src/codegen/emit_c23.c`):** Optimizing C23 emitter (`restrict` on exclusive mutable borrows, never on `[[sc::cell]]`, VRP-elided indexing, deterministic drop glue, `-fwrapv`) + `--verify-filc` differential testing.
    - **Backend B (`src/backend/`):** Native from-scratch SSA LIR, optimizer, direct `x86_64`/`aarch64` machine-code encoders, and built-in ELF64 / PE32+ / Mach-O 64 linkers.
