@@ -2,7 +2,7 @@
 
 | Range | Pass / Subsystem | Examples |
 |---|---|---|
-| `SC0001`–`SC0099` | CLI / Driver / Preprocessor | Unknown option (`SC0002`), unsupported target (`SC0007`), invalid or incompatible CPU feature option (`SC0012`), `#include` errors (`SC0025`) |
+| `SC0001`–`SC0099` | CLI / Driver / Preprocessor | Unknown option (`SC0002`), unsupported target (`SC0007`), invalid or incompatible CPU feature option (`SC0012`), unsupported `-g` command or native target (`SC0013`), `#include` errors (`SC0025`) |
 | `SC0100`–`SC0199` | Lexer & Parser | Unterminated literals, syntax errors |
 | `SC0200`–`SC0299` | Type Checker & Safe-Mode Rules | Untagged union (`SC0201`), raw ptr arith (`SC0202`), unsafe libc (`SC0204`), `sc_bit_cast` (`SC0209`), `static_assert` (`SC0220`) |
 | `SC0300`–`SC0399` | Move & Definite-Init (`moveck`) | Uninit read (`SC0301`), use-after-move (`SC0302`), partial move from tagged union (`SC0305`) |

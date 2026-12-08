@@ -21,3 +21,7 @@ MemSafeC includes a built-in native backend (`--backend=native`) and three concr
 ## x86-64 CPU features
 
 Native x86-64 uses SSE2 by default. Set `--cpu-features=avx2` with `build --backend=native` to enable 256-bit SIMD when the deployment CPU and OS support AVX2. [Feature gate and verification results](M10-Native-Optimization)
+
+## Linux source debugging and unwind
+
+Native Linux x86-64 and AArch64 emit read-only `.eh_frame` unwind tables for the entry trampoline and generated functions. Add `-g` to `build --backend=native` on either Linux target to emit DWARF 4 source information. [M11 native debugging](M11-Native-Debugging)
