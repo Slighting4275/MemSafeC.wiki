@@ -9,4 +9,5 @@
 - [M13 Floating-Point SIMD](M13-Floating-Point-SIMD)
 - [M14 Flagship Multi-TU Dogfooding](M14-Flagship-Multi-TU-Dogfooding)
 - [M15 Scalar Loops and Narrow-Width SIMD](M15-Scalar-Loops-and-Narrow-Width-SIMD)
+- [M16 Stereo PCM16 and Streaming Image SIMD](M16-Stereo-PCM16-and-Streaming-Image-SIMD)
 - [Diagnostics](Diagnostics)

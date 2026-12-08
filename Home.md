@@ -2,7 +2,9 @@
 
 Welcome to the **MemSafeC** documentation wiki: a standalone, memory-safe **ISO C23** compiler written in strict C23 (`-std=c23`) and built with **Fil-C** (`/opt/fil/bin/filcc`).
 
-The current release, **v15.0.0**, adds profile-driven scalar loop hardening and narrow-width SIMD for PCM16 `sc_wav` processing. The built-in freeze stayed active throughout M15. [M15 guide and release verification](M15-Scalar-Loops-and-Narrow-Width-SIMD)
+The current release, **v16.0.0**, adds native stereo PCM16 interleaving and introduces the streaming Safe C23 `sc_img` tool. The built-in freeze stayed active throughout M16. [M16 release details, archive, and benchmarks](M16-Stereo-PCM16-and-Streaming-Image-SIMD)
+
+v15.0.0 adds profile-driven scalar loop hardening and narrow-width SIMD for PCM16 `sc_wav` processing. The built-in freeze stayed active throughout M15. [M15 guide and release verification](M15-Scalar-Loops-and-Narrow-Width-SIMD)
 
 v14.0.0 completed M14 flagship multi-TU dogfooding and end-to-end hardening with the streaming Safe C23 `sc_wav` tool. The freeze on new `sc_*` built-ins and intrinsics stayed active throughout M14. [M14 tool guide and release verification](M14-Flagship-Multi-TU-Dogfooding)
 
@@ -22,6 +24,7 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 - [M13 Floating-Point SIMD](M13-Floating-Point-SIMD): Elementwise SSE2, AVX2, and NEON, opt-in sums and dot products, and IEEE-754 verification
 - [M14 Flagship Multi-TU Dogfooding](M14-Flagship-Multi-TU-Dogfooding) covers the streaming WAV tool, compiler fixes, verification, and paired benchmarks.
 - [M15 Scalar Loops and Narrow-Width SIMD](M15-Scalar-Loops-and-Narrow-Width-SIMD) covers scalar loop hardening, PCM16 SIMD, and release verification.
+- [M16 Stereo PCM16 and Streaming Image SIMD](M16-Stereo-PCM16-and-Streaming-Image-SIMD) covers the image tool, compiler changes, and release verification.
 - [Diagnostics](Diagnostics): Error code catalog (`SC0001`–`SC0999`)
 
 ## Repositories
