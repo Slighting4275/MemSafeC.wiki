@@ -6,4 +6,5 @@
 - [M10 Native Optimization](M10-Native-Optimization)
 - [M11 Native Debugging](M11-Native-Debugging)
 - [M12 Lifetime and Escape Hardening](M12-Lifetime-and-Escape-Hardening)
+- [M13 Floating-Point SIMD](M13-Floating-Point-SIMD)
 - [Diagnostics](Diagnostics)
