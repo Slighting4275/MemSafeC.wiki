@@ -13,6 +13,6 @@ MemSafeC (`safec23`) is structured as strictly decoupled passes written in ISO C
    - `vrp.c`: Constant-interval & symbolic loop bounds-check eliminator
    - `threadck.c`: Structural `Send`/`Sync` and `[[sc::guarded_by]]` lock checking
 6. **Dual Backends:**
-   - **Backend A (`src/codegen/emit_c23.c`):** Optimizing C23 emitter (`restrict` on exclusive mutable borrows, never on `[[sc::cell]]`, VRP-elided indexing, deterministic drop glue, `-fwrapv`) + `--verify-filc` differential testing.
-   - **Backend B (`src/backend/`):** Native from-scratch SSA LIR, optimizer, direct `x86_64`/`aarch64` machine-code encoders, and built-in ELF64 / PE32+ / Mach-O 64 linkers.
+   - **Backend A (`src/codegen/emit_c23.c`):** Optimizing C23 emitter (`restrict` on exclusive mutable borrows, never on `[[sc::cell]]`, VRP-elided indexing, deterministic drop glue, `-fwrapv`) + `verify-filc` differential testing.
+   - **Backend B (`src/backend/`):** Native LIR uses cost-bounded inlining, loop optimization, SIMD lowering, and loop-weighted register allocation with CFG liveness. Direct x86-64 and AArch64 encoders feed the built-in ELF64, PE32+, and Mach-O 64 linkers. [M10 native optimization](M10-Native-Optimization)
 7. **Tools (`src/tools/bindgen.c`):** `safec23 bindgen` draft FFI contract stub generator.
