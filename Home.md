@@ -2,7 +2,9 @@
 
 Welcome to the **MemSafeC** documentation wiki: a standalone, memory-safe **ISO C23** compiler written in strict C23 (`-std=c23`) and built with **Fil-C** (`/opt/fil/bin/filcc`).
 
-The current release, **v13.0.0**, completes M13 floating-point SIMD auto-vectorization for `float` and `double`. The freeze on new built-ins and intrinsics stayed active throughout M13. [M13 SIMD guide and verification](M13-Floating-Point-SIMD)
+The current release, **v14.0.0**, completes M14 flagship multi-TU dogfooding and end-to-end hardening with the streaming Safe C23 `sc_wav` tool. The freeze on new `sc_*` built-ins and intrinsics stayed active throughout M14. [M14 tool guide and release verification](M14-Flagship-Multi-TU-Dogfooding)
+
+v13.0.0 completed M13 floating-point SIMD auto-vectorization for `float` and `double`. The freeze on new built-ins and intrinsics stayed active throughout M13. [M13 SIMD guide and verification](M13-Floating-Point-SIMD)
 
 v12.0.0 completed M12 lifetime and escape hardening. [M12 lifetime rules and verification](M12-Lifetime-and-Escape-Hardening)
 
@@ -16,6 +18,7 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 - [M11 Native Debugging](M11-Native-Debugging): DWARF 4, unwind tables, GDB examples, and release verification
 - [M12 Lifetime and Escape Hardening](M12-Lifetime-and-Escape-Hardening): Backing storage, nested structs, arena reset and free, and lifetime checks across calls
 - [M13 Floating-Point SIMD](M13-Floating-Point-SIMD): Elementwise SSE2, AVX2, and NEON, opt-in sums and dot products, and IEEE-754 verification
+- [M14 Flagship Multi-TU Dogfooding](M14-Flagship-Multi-TU-Dogfooding) covers the streaming WAV tool, compiler fixes, verification, and paired benchmarks.
 - [Diagnostics](Diagnostics): Error code catalog (`SC0001`–`SC0999`)
 
 ## Repositories
