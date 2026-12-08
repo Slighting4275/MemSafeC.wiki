@@ -2,7 +2,7 @@
 
 Welcome to the **MemSafeC** documentation wiki: a standalone, memory-safe **ISO C23** compiler written in strict C23 (`-std=c23`) and built with **Fil-C** (`/opt/fil/bin/filcc`).
 
-The latest tagged release is v9.0.0. The M10 development checkpoint adds small-function inlining, multi-slice vectorization, and opt-in AVX2. [M10 changes and gate results](M10-Native-Optimization)
+v10.0.0 completes M10 with small-function inlining, multi-slice vectorization, and opt-in AVX2. [M10 changes and gate results](M10-Native-Optimization)
 
 ## Wiki Pages
 - [Architecture](Architecture): Compiler pipeline, MIR, and dual backends

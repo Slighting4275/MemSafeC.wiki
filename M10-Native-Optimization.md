@@ -1,6 +1,6 @@
 # M10 Native Optimization
 
-This page records the M10 development checkpoint `435c253`. The latest tagged release is v9.0.0. The freeze on new `sc_*` built-ins and intrinsics stayed active throughout M10. [M10 specification](https://github.com/Slighting4275/MemSafeC/blob/main/docs/SPEC.md#m10d--m10-gate)
+M10 is complete in v10.0.0. The gate ran on `435c253`. The freeze on new `sc_*` built-ins and intrinsics stayed active throughout M10. [v10.0.0 specification](https://github.com/Slighting4275/MemSafeC/blob/v10.0.0/docs/SPEC.md#m10d--m10-gate)
 
 ## Inlining and SIMD
 
