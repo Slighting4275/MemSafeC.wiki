@@ -2,9 +2,9 @@
 
 Welcome to the **MemSafeC** documentation wiki: a standalone, memory-safe **ISO C23** compiler written in strict C23 (`-std=c23`) and built with **Fil-C** (`/opt/fil/bin/filcc`).
 
-v11.0.0 completes M11 with read-only unwind tables and opt-in DWARF 4 on native Linux x86-64 and AArch64. [M11 debugging guide and gate results](M11-Native-Debugging)
+The current release, **v12.0.0**, completes M12 lifetime and escape hardening. [M12 lifetime rules and verification](M12-Lifetime-and-Escape-Hardening)
 
-The `main` branch includes M12 lifetime and escape hardening and is awaiting release review. [M12 lifetime rules and verification](M12-Lifetime-and-Escape-Hardening)
+v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native Linux x86-64 and AArch64. [M11 debugging guide and gate results](M11-Native-Debugging)
 
 ## Wiki Pages
 - [Architecture](Architecture): Compiler pipeline, MIR, and dual backends

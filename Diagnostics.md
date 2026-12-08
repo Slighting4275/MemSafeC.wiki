@@ -12,4 +12,4 @@
 | `SC0700`–`SC0799` | Concurrency (`threadck`) | Non-`Sync` `const` global (`SC0702`), unlocked `[[sc::guarded_by]]` access (`SC0703`) |
 | `SC0800`–`SC0899` | Codegen & Native Linkers | Backend/encoder/linker errors (`SC0801`–`SC0803`) |
 
-`SC0405`–`SC0407` are part of the unreleased M12 checks on `main`. [M12 lifetime rules](M12-Lifetime-and-Escape-Hardening)
+`SC0405`–`SC0407` were added in v12.0.0. [M12 lifetime rules](M12-Lifetime-and-Escape-Hardening)

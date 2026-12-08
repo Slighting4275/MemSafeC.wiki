@@ -1,6 +1,8 @@
 # M12 Lifetime and Escape Hardening
 
-M12 is available on `main` and awaiting release review. v11.0.0 remains the current release. The freeze on new `sc_*` built-ins and intrinsics remains active. [M12 specification](https://github.com/Slighting4275/MemSafeC/blob/c6b64fbd29c2feb8fe946f40a13ce7b6de1b349f/docs/SPEC.md#410-m12--compile-time-lifetime--escape-hardening)
+M12a–M12d are complete in **v12.0.0**. The freeze on new `sc_*` built-ins and intrinsics stayed active throughout M12. [M12 specification](https://github.com/Slighting4275/MemSafeC/blob/v12.0.0/docs/SPEC.md#410-m12--compile-time-lifetime--escape-hardening)
+
+The annotated tag `v12.0.0` points to release commit `01bb948180e3af63c1f1e198187b1ccdab166628`. [GitHub tag](https://github.com/Slighting4275/MemSafeC/tree/v12.0.0) · [GitLab tag](https://gitlab.com/Slighting4275/MemSafeC/-/tags/v12.0.0)
 
 ## Backing storage and calls
 
@@ -40,7 +42,9 @@ Check the example with `./build/safec23 check example.sc`. Reading `*value` afte
 
 ## M12d verification
 
-The gate ran at `c6b64fb`. Full `make test` passed through M12c, including Backend A under `-Wall -Wextra -Werror`, DWARF, `.eh_frame`, and GDB checks, QEMU AArch64, Wine Win64, and Mach-O SHA-256 signature verification. Both `sc_inspect` matrices passed 135/135. The x86-64 GDB tests passed through QEMU because the host blocked native ptrace. M12c included 28 exact-span compile-fail cases, four compile-pass cases, and 12 executions across six configurations.
+The gate ran at `c6b64fb`. Full `make test` passed M0–M12c, including Backend A under `-Wall -Wextra -Werror`, DWARF, `.eh_frame`, and GDB checks, QEMU AArch64, Wine Win64, and Mach-O SHA-256 signature verification. The baseline and `-g` `sc_inspect` matrices both passed 135/135. The x86-64 GDB tests passed through QEMU because the host blocked native ptrace.
+
+M12a passed 23 exact-span compile-fail and 16 compile-pass cases. M12b passed 25 exact-span compile-fail and 17 compile-pass cases, along with arena reuse on five backend configurations. M12c passed 28 exact-span compile-fail and four compile-pass cases, and matched expected output and exit status in all 12 executions across six configurations.
 
 All 18 native comparisons matched v11.0.0 (`d4d54af`) byte-for-byte in `.text` and `.eh_frame` across SSE2, AVX2, and AArch64 NEON, with and without `-g`. Backend A’s emitted benchmark C and compiled `.text` also matched v11.0.0 byte-for-byte.
 
@@ -54,6 +58,14 @@ Two blocks of seven sequential `SC_BENCH_AVX2=1 make bench` runs on logical CPU 
 | Native x86-64 SSE2 | 8.14 ms | 0.1590 | 1.3373× | 7.68 ms | 0.1500 | 1.3213× |
 | Native x86-64 AVX2 | 3.71 ms | 0.0726 | 0.6229× | 3.60 ms | 0.0704 | 0.6160× |
 
-SSE2 and AVX2 met their 1.50× and 1.00× limits in both blocks. Backend A exceeded its 1.00× limit in the first block and met it on repeat.
+SSE2 and AVX2 met their 1.50× and 1.00× limits in both blocks. Backend A exceeded its 1.00× limit in the first block and met it on repeat at 0.9974×. Release review accepted the repeat result and the byte-identity check against v11.0.0.
 
 The seed-0 Fil-C suite completed 10,020 mutations and 20 corpus seeds on each target with zero compiler or harness traps, crashes, or Fil-C panics. All 304 checked inputs per target reached machine encoding. Calls resolved in 197 cases initially and in all 107 remaining cases on replay, for 321/321 external-dependency cases overall.
+
+## Source archive
+
+Two independent `make dist DIST_REV=v12.0.0` builds produced byte-identical archives.
+
+| Archive | SHA-256 |
+|---|---|
+| `safec23-01bb948180e3af63c1f1e198187b1ccdab166628.tar.gz` | `bdb836a98eda7c2b7cf9d2ae98149d434b5f09e7f79237f2409c34814b6a4a71` |
