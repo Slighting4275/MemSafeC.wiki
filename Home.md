@@ -4,12 +4,15 @@ Welcome to the **MemSafeC** documentation wiki: a standalone, memory-safe **ISO 
 
 v11.0.0 completes M11 with read-only unwind tables and opt-in DWARF 4 on native Linux x86-64 and AArch64. [M11 debugging guide and gate results](M11-Native-Debugging)
 
+The `main` branch includes M12 lifetime and escape hardening and is awaiting release review. [M12 lifetime rules and verification](M12-Lifetime-and-Escape-Hardening)
+
 ## Wiki Pages
 - [Architecture](Architecture): Compiler pipeline, MIR, and dual backends
 - [Safety Model](Safety-Model): Ownership, Polonius borrow checking, arenas, tagged unions, VRP, and Send/Sync
 - [Native Cross-Compilation](Native-Cross-Compilation): `TargetInfo`, SSA LIR, x86_64/AArch64 encoders, and ELF64 / PE32+ / Mach-O 64 linkers
 - [M10 Native Optimization](M10-Native-Optimization): Inlining, multi-slice SIMD, CPU feature options, and verified benchmarks
 - [M11 Native Debugging](M11-Native-Debugging): DWARF 4, unwind tables, GDB examples, and release verification
+- [M12 Lifetime and Escape Hardening](M12-Lifetime-and-Escape-Hardening): Backing storage, nested structs, arena reset and free, and lifetime checks across calls
 - [Diagnostics](Diagnostics): Error code catalog (`SC0001`–`SC0999`)
 
 ## Repositories

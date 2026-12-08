@@ -11,8 +11,10 @@ MemSafeC defaults to **Safe Mode** across every translation unit, with Rust-styl
 ## Polonius Borrow Checking & Lexical Arenas
 - `const T *` = shared immutable borrow; `T *` = exclusive mutable borrow (emits `restrict` unless interior-mutable).
 - Forward Polonius NLL tracks abstract loan sets with field-level path splitting (`&pt.x` disjoint from `&pt.y`), implicit reborrowing, two-phase borrows, and dangling-return rejection (`SC0401`, `SC0402`).
-- `arena A { ... }` + `arena_alloc(A, T)` provide O(1) bulk deallocation with compile-time escape rejection (`SC0403`).
+- `arena A { ... }` and `arena_alloc(A, T)` provide bulk cleanup at scope exit with compile-time escape rejection (`SC0403`).
 - `[[sc::cell]]` marks interior-mutable structs (transitively blocking `restrict`/`noalias` emission and marking the type non-`Sync`).
+
+M12 tracks the backing storage of slices, pointer aliases, and nested fields across calls. Resetting or freeing an arena invalidates references to its current allocations. [M12 rules and arena example](M12-Lifetime-and-Escape-Hardening)
 
 ## Spatial, Null, Sum-Type, Arithmetic & Concurrency Safety
 - First-class slices (`T[_Slice]`, `const T[_Slice]`, `s[lo..hi]`) + symmetric `[[sc::counted_by]]`/`[[sc::sized_by]]` field locks (`SC0503`).
