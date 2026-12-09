@@ -10,4 +10,5 @@
 - [M14 Flagship Multi-TU Dogfooding](M14-Flagship-Multi-TU-Dogfooding)
 - [M15 Scalar Loops and Narrow-Width SIMD](M15-Scalar-Loops-and-Narrow-Width-SIMD)
 - [M16 Stereo PCM16 and Streaming Image SIMD](M16-Stereo-PCM16-and-Streaming-Image-SIMD)
+- [M17 Native DWARF Types and Variable Locations](M17-Native-DWARF-Types-and-Variable-Locations)
 - [Diagnostics](Diagnostics)
