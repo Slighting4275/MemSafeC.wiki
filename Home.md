@@ -2,7 +2,9 @@
 
 Welcome to the **MemSafeC** documentation wiki: a standalone, memory-safe **ISO C23** compiler written in strict C23 (`-std=c23`) and built with **Fil-C** (`/opt/fil/bin/filcc`).
 
-The current release, **v17.0.0**, adds typed locals, parameters and Safe C23 slices to native DWARF 4. The built-in and intrinsic freeze continues. [M17 release details, archive, and benchmarks](M17-Native-DWARF-Types-and-Variable-Locations)
+The current release, **v18.0.0**, adds the streaming Safe C23 `sc_pack` tool and improves native scalar loops for irregular integer workloads. The built-in and intrinsic freeze continues. [M18 release details, archive, and benchmarks](M18-Irregular-Integer-Optimization)
+
+v17.0.0 adds typed locals, parameters and Safe C23 slices to native DWARF 4. The built-in and intrinsic freeze continues. [M17 release details, archive, and benchmarks](M17-Native-DWARF-Types-and-Variable-Locations)
 
 v16.0.0 adds native stereo PCM16 interleaving and introduces the streaming Safe C23 `sc_img` tool. The built-in freeze stayed active throughout M16. [M16 release details, archive, and benchmarks](M16-Stereo-PCM16-and-Streaming-Image-SIMD)
 
@@ -28,6 +30,7 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 - [M15 Scalar Loops and Narrow-Width SIMD](M15-Scalar-Loops-and-Narrow-Width-SIMD) covers scalar loop hardening, PCM16 SIMD, and release verification.
 - [M16 Stereo PCM16 and Streaming Image SIMD](M16-Stereo-PCM16-and-Streaming-Image-SIMD) covers the image tool, compiler changes, and release verification.
 - [M17 Native DWARF Types and Variable Locations](M17-Native-DWARF-Types-and-Variable-Locations) covers live debugger values and the release verification.
+- [M18 Irregular Integer Optimization](M18-Irregular-Integer-Optimization) covers pack framing and CRC32, scalar bounds proofs, benchmarks, and release verification.
 - [Diagnostics](Diagnostics): Error code catalog (`SC0001`–`SC0999`)
 
 ## Repositories
