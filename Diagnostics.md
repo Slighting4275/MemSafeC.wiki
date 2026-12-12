@@ -1,5 +1,13 @@
 # Diagnostic Code Catalog (`SC0001`–`SC0999`)
 
+## Reviewing memory safety suggestions
+
+On `main`, interactive `build` and `verify-filc` commands can offer edits for supported safety errors. Use **Up** and **Down** to highlight a suggestion and **Enter** to apply it. MemSafeC checks the proposed edit against the whole build before offering it. Applying the edit saves the source, checks it again, and continues the same build.
+
+Choose **Reject suggestions** or press **Escape** to end the build with the source intact. Edit the source by hand, then run a fresh build. Noninteractive commands and `--no-review` use printed diagnostics. Macro expansions and included files need manual edits. [Compiler diagnostic guide](https://github.com/Slighting4275/MemSafeC/blob/main/docs/DIAGNOSTICS.md#reviewing-memory-safety-suggestions)
+
+## Diagnostic codes
+
 | Range | Pass / Subsystem | Examples |
 |---|---|---|
 | `SC0001`–`SC0099` | CLI / Driver / Preprocessor | Unknown option (`SC0002`), unsupported target (`SC0007`), invalid or incompatible CPU feature option (`SC0012`), unsupported `-g` command or native target (`SC0013`), invalid or duplicate `--fp-reassociate` (`SC0014`), `#include` errors (`SC0025`) |
@@ -15,3 +23,12 @@
 `SC0405`–`SC0407` were added in v12.0.0. [M12 lifetime rules](M12-Lifetime-and-Escape-Hardening)
 
 `SC0014` was added in v13.0.0. Use `--fp-reassociate` once, without a value, with `build --backend=native`. [M13 FP SIMD and CLI options](M13-Floating-Point-SIMD)
+
+| Diagnostic on `main` | How to address it |
+|---|---|
+| `SC0008` unchecked object linking | Build the checked source modules together. |
+| `SC0219` invalid alignment operand | Use a complete object type in `alignof(type)` or `_Alignof(type)`. Expression operands report `SC0110`. |
+| `SC0221` jump crosses owned initialization | Move the label so both paths pass through the declaration, or put the owner in a scope the jump leaves. |
+| `SC0225` unproved buffer extent or built-in contract | Call the built-in directly with a proven byte extent or NUL-terminated string, as required by the operation. |
+| `SC0226` foreign call or function address | Supply a checked function definition as part of the build. |
+| `SC0241` retired `__unsafe` syntax | Use a checked slice, arena, or other verified operation as appropriate. |

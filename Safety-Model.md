@@ -1,12 +1,19 @@
 # Safety Model
 
-MemSafeC defaults to **Safe Mode** across every translation unit, with Rust-style narrow `__unsafe { ... }` blocks as the sole escape hatch (ownership and borrow checking continue running on safe locals even inside `__unsafe`).
+Memory safety for every accepted program is a release requirement. MemSafeC must prove memory access safe at compile time, check it before access at runtime, or reject the program. The rule covers both backends and library and FFI boundaries. This page describes the checked-build policy on `main`.
+
+## Checked source and foreign boundaries
+
+MemSafeC rejects `__unsafe` blocks, declarations, and macro expansions (`SC0241`) and disables `--link-obj` (`SC0008`). Pass the checked source modules together when you build. FFI annotations document an interface. Calls to foreign functions and attempts to take their address are rejected (`SC0226`).
+
+Use lexical arenas for checked allocation. Byte I/O, including `sc_write_stdout`, requires a proven extent. `sc_pack` uses this checked path to write compressed and decompressed data. [Diagnostics and verified edits](Diagnostics)
 
 ## Ownership & Deterministic Destruction
 - `T *_Owned` transfers ownership on move; use-after-move (`SC0302`) and uninitialized reads (`SC0301`) are rejected at compile time.
-- `_Take(place)` atomically moves an `_Owned` pointer out of a slot and replaces it with `nullptr`.
+- `_Take(place)` moves a nullable `_Owned` pointer out of its slot and replaces it with `nullptr`.
 - `[[sc::drop(fn)]]` runs `fn(p)` then frees `p`; `[[sc::drop_ptr(fn)]]` consumes opaque handles directly with no `free(p)`.
 - `defer` statements execute in LIFO order on every scope exit and `return`.
+- A `goto` that crosses an owned declaration in a scope that survives the jump is rejected (`SC0221`). A jump out of an owned scope runs its cleanup.
 
 ## Polonius Borrow Checking & Lexical Arenas
 - `const T *` = shared immutable borrow; `T *` = exclusive mutable borrow (emits `restrict` unless interior-mutable).
@@ -21,5 +28,19 @@ M12 tracks the backing storage of slices, pointer aliases, and nested fields acr
 - VRP eliminates runtime bounds traps on proven-safe constant and symbolic loop indices (`0 <= i < s.len`).
 - Non-null pointers by default; `_Nullable` requires narrowing (`SC0501`).
 - C-ABI tagged unions (`[[sc::tagged_by]]` + `[[sc::when]]`) require tag narrowing (`SC0504`) and atomic whole-value variant updates (`SC0502`, `SC0305`).
-- Wrapping signed arithmetic (`-fwrapv`), div-by-zero / shift-width traps, and target-aware zero-padding `sc_bit_cast` (`SC0209`).
+- Signed arithmetic wraps by default. Checked arithmetic traps cover division by zero and invalid shift widths. `sc_bit_cast` supports equal-size scalar types for which every bit pattern is valid. Aggregate bit casts and static initializers that use bit casts are rejected (`SC0209`).
 - `const` globals require `Sync` (`SC0702`); `[[sc::guarded_by(mtx)]]` requires `[[sc::requires_lock(mtx)]]` (`SC0703`).
+
+## ISO C23 coverage
+
+`alignof(type)` and `_Alignof(type)` yield the target alignment as a `size_t` constant on both backends. They work in static assertions, bitfield widths, and static integer initializers. Full ISO C23 coverage is still in progress. Examples of open items include `_Generic`, standalone forward record declarations, and general constant expressions in array bounds. [Dialect coverage](https://github.com/Slighting4275/MemSafeC/blob/main/docs/SPEC.md#q2--dialect-surface--safec23h)
+
+## Verification
+
+`make safety-test` covers rejected programs, retained bounds traps, and the `sc_pack` round trip. `make test` runs the full Linux-hosted compiler and cross-target matrix. `make fuzz` includes compiler mutation tests and runtime differential tests.
+
+`make fuzz-runtime` runs generated slice, arena, and ownership cases on Fil-C and native. Each backend has to match the expected output, bounds trap, or compiler diagnostic. A mismatch saves the source, results, and replay details in `build/runtime-fuzz.*`. To replay a case, pass its seed and case number.
+
+```sh
+make fuzz-runtime SC_RUNTIME_FUZZ_SEED=42 SC_RUNTIME_FUZZ_COUNT=1 SC_RUNTIME_FUZZ_START=17
+```

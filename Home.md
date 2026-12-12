@@ -1,8 +1,12 @@
 # MemSafeC (`safec23`) Wiki
 
-Welcome to the **MemSafeC** documentation wiki: a standalone, memory-safe **ISO C23** compiler written in strict C23 (`-std=c23`) and built with **Fil-C** (`/opt/fil/bin/filcc`).
+MemSafeC is a standalone compiler for **Safe C23**, a checked dialect of ISO C23. The compiler is written in C23 and built with Fil-C.
 
-The current release, **v18.0.0**, adds the streaming Safe C23 `sc_pack` tool and improves native scalar loops for irregular integer workloads. The built-in and intrinsic freeze continues. [M18 release details, archive, and benchmarks](M18-Irregular-Integer-Optimization)
+The current release, **v19.0.0**, adds checked command-line arguments and native file and arena I/O for Apple Silicon and Intel Macs. Native Linux and macOS emit DWARF 5. [M19 release and verification](M19-Mach-O-Checked-Argv)
+
+**On `main`**, MemSafeC rejects `__unsafe` and unchecked foreign objects. Interactive builds can apply verified fixes for supported safety errors and continue compiling. Both backends support `alignof(type)` and `_Alignof(type)`. Deterministic runtime fuzzing checks slice bounds, arena lifetimes, and ownership cleanup. [Safety model and verification](Safety-Model) · [Reviewing safety suggestions](Diagnostics#reviewing-memory-safety-suggestions)
+
+v18.0.0 added the streaming Safe C23 `sc_pack` tool and improved native scalar loops for irregular integer workloads. [M18 release details, archive, and benchmarks](M18-Irregular-Integer-Optimization)
 
 v17.0.0 adds typed locals, parameters and Safe C23 slices to native DWARF 4. The built-in and intrinsic freeze continues. [M17 release details, archive, and benchmarks](M17-Native-DWARF-Types-and-Variable-Locations)
 
@@ -31,6 +35,7 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 - [M16 Stereo PCM16 and Streaming Image SIMD](M16-Stereo-PCM16-and-Streaming-Image-SIMD) covers the image tool, compiler changes, and release verification.
 - [M17 Native DWARF Types and Variable Locations](M17-Native-DWARF-Types-and-Variable-Locations) covers live debugger values and the release verification.
 - [M18 Irregular Integer Optimization](M18-Irregular-Integer-Optimization) covers pack framing and CRC32, scalar bounds proofs, benchmarks, and release verification.
+- [M19 Mach-O Checked Argv](M19-Mach-O-Checked-Argv) covers native macOS arguments, file and arena I/O, signatures, and debug bundles.
 - [Diagnostics](Diagnostics): Error code catalog (`SC0001`–`SC0999`)
 
 ## Repositories
