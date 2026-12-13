@@ -6,6 +6,8 @@ The current release, **v19.0.0**, adds checked command-line arguments and native
 
 **On `main`**, MemSafeC rejects `__unsafe` and unchecked foreign objects. Interactive builds can apply verified fixes for supported safety errors and continue compiling. The control-flow suite compares Fil-C, optimized native, and native with retained bounds checks. [Safety verification and replay](Safety-Model#verification) · [Reviewing safety suggestions](Diagnostics#reviewing-memory-safety-suggestions)
 
+The lifetime suite checks whether an arena-backed borrow passed through a helper in another source file stays valid across a reset. [Arena lifetime fuzzing](Safety-Model#arena-lifetime-fuzzing)
+
 Current C23 support includes alignment queries, checked constant array bounds, `_Generic` in integer `case` labels, standalone forward record declarations, and function-like macros. [Language rules and runnable example](Safety-Model#iso-c23-coverage)
 
 v18.0.0 added the streaming Safe C23 `sc_pack` tool and improved native scalar loops for irregular integer workloads. [M18 release details, archive, and benchmarks](M18-Irregular-Integer-Optimization)

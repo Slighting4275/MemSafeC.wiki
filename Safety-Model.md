@@ -63,7 +63,7 @@ Save this as `entry.sc` and run `safec23 build --backend=filcc entry.sc -o entry
 
 ## Verification
 
-`make safety-test` covers rejected programs, retained bounds traps, the `sc_pack` round trip, and focused generated cases. `make test` runs the full Linux-hosted compiler and cross-target matrix. `make fuzz` runs compiler mutation tests and both runtime suites. [Latest verification results](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md#verified)
+`make safety-test` covers rejected programs, retained bounds traps, the `sc_pack` round trip, and focused generated cases. `make test` runs the full Linux-hosted compiler and cross-target matrix. `make fuzz` runs compiler mutation tests and all three runtime suites. [Latest verification results](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md#verified)
 
 `make fuzz-runtime` defaults to 132 generated slice, arena, and ownership cases on Fil-C and optimized native. The control-flow suite adds tagged-union dispatch and fallthrough, arena resets on one branch, conditional moves and drops, and loops that shorten a slice after a guard. Each control-flow case has to match the expected output, bounds trap, or compiler diagnostic in Fil-C, optimized native, and native with retained bounds checks.
 
@@ -73,8 +73,18 @@ To build a native reference executable from the example above, run the following
 safec23 build --backend=native --retain-bounds-checks entry.sc -o entry-reference
 ```
 
-A mismatch saves the source, results, and replay details in `build/runtime-fuzz.*`. Replay a control-flow case from the source checkout by passing its seed and case number.
+A mismatch saves the source files, results, and replay command in `build/runtime-fuzz.*`. Replay a control-flow case from the source checkout by passing its seed and case number.
 
 ```sh
 make fuzz-runtime SC_RUNTIME_FUZZ_SUITE=control-flow SC_RUNTIME_FUZZ_SEED=42 SC_RUNTIME_FUZZ_COUNT=1 SC_RUNTIME_FUZZ_START=17
+```
+
+### Arena lifetime fuzzing
+
+The lifetime suite models the arena generation that backs each borrow. It generates two-file programs that carry a slice across a call by return or by conditional out-parameter write, including through a nested field. A helper can install a borrow before reset and leave it untouched on a later branch. That stale case must report `SC0406` before execution. Its paired case refreshes the borrow on every reset path and must produce the predicted output on Fil-C, optimized native, and native with retained bounds checks. [Safety verification rules](https://github.com/Slighting4275/MemSafeC/blob/main/docs/SPEC.md#hard-engineering-rules)
+
+`make safety-test` runs 16 pairs. To replay both members of an out-parameter pair, use seed 42, start at case 18, and run two cases.
+
+```sh
+make fuzz-runtime SC_RUNTIME_FUZZ_SUITE=lifetime SC_RUNTIME_FUZZ_SEED=42 SC_RUNTIME_FUZZ_COUNT=2 SC_RUNTIME_FUZZ_START=18
 ```
