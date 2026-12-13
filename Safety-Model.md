@@ -63,10 +63,18 @@ Save this as `entry.sc` and run `safec23 build --backend=filcc entry.sc -o entry
 
 ## Verification
 
-`make safety-test` covers rejected programs, retained bounds traps, and the `sc_pack` round trip. `make test` runs the full Linux-hosted compiler and cross-target matrix. `make fuzz` includes compiler mutation tests and runtime differential tests.
+`make safety-test` covers rejected programs, retained bounds traps, the `sc_pack` round trip, and focused generated cases. `make test` runs the full Linux-hosted compiler and cross-target matrix. `make fuzz` runs compiler mutation tests and both runtime suites. [Latest verification results](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md#verified)
 
-`make fuzz-runtime` runs generated slice, arena, and ownership cases on Fil-C and native. Each backend has to match the expected output, bounds trap, or compiler diagnostic. A mismatch saves the source, results, and replay details in `build/runtime-fuzz.*`. To replay a case, pass its seed and case number.
+`make fuzz-runtime` defaults to 132 generated slice, arena, and ownership cases on Fil-C and optimized native. The control-flow suite adds tagged-union dispatch and fallthrough, arena resets on one branch, conditional moves and drops, and loops that shorten a slice after a guard. Each control-flow case has to match the expected output, bounds trap, or compiler diagnostic in Fil-C, optimized native, and native with retained bounds checks.
+
+To build a native reference executable from the example above, run the following command. It uses scalar loop lowering and keeps per-access bounds checks even where range analysis proves an access safe. The usual ownership and borrowing checks still apply. [Safety verification rules](https://github.com/Slighting4275/MemSafeC/blob/main/docs/SPEC.md#hard-engineering-rules)
 
 ```sh
-make fuzz-runtime SC_RUNTIME_FUZZ_SEED=42 SC_RUNTIME_FUZZ_COUNT=1 SC_RUNTIME_FUZZ_START=17
+safec23 build --backend=native --retain-bounds-checks entry.sc -o entry-reference
+```
+
+A mismatch saves the source, results, and replay details in `build/runtime-fuzz.*`. Replay a control-flow case from the source checkout by passing its seed and case number.
+
+```sh
+make fuzz-runtime SC_RUNTIME_FUZZ_SUITE=control-flow SC_RUNTIME_FUZZ_SEED=42 SC_RUNTIME_FUZZ_COUNT=1 SC_RUNTIME_FUZZ_START=17
 ```

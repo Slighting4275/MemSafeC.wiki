@@ -27,6 +27,7 @@ Choose **Reject suggestions** or press **Escape** to end the build with the sour
 | Diagnostic on `main` | How to address it |
 |---|---|
 | `SC0008` unchecked object linking | Build the checked source modules together. |
+| `SC0015` retained bounds checks outside a native build | Use `--retain-bounds-checks` with `build --backend=native`. [Native reference builds](Safety-Model#verification) |
 | `SC0029` malformed preprocessing input | Check macro parameters and argument counts, token pastes, and conditional expressions. |
 | `SC0124` invalid switch or case label | Use an integer constant case value that is unique after conversion. Mark intentional fallthrough from a nonempty case with `[[fallthrough]];`. |
 | `SC0219` invalid alignment operand | Use a complete object type in `alignof(type)` or `_Alignof(type)`. Expression operands report `SC0110`. |
