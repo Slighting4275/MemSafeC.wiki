@@ -6,6 +6,8 @@ The current release, **v19.0.0**, adds checked command-line arguments and native
 
 **On `main`**, MemSafeC rejects `__unsafe` and unchecked foreign objects. Interactive builds can apply verified fixes for supported safety errors and continue compiling. Both backends support `alignof(type)` and `_Alignof(type)`. Deterministic runtime fuzzing checks slice bounds, arena lifetimes, and ownership cleanup. [Safety model and verification](Safety-Model) · [Reviewing safety suggestions](Diagnostics#reviewing-memory-safety-suggestions)
 
+Current C23 support includes checked constant array bounds, `_Generic` in integer `case` labels, standalone forward record declarations, and function-like macros. [Language rules and runnable example](Safety-Model#iso-c23-coverage)
+
 v18.0.0 added the streaming Safe C23 `sc_pack` tool and improved native scalar loops for irregular integer workloads. [M18 release details, archive, and benchmarks](M18-Irregular-Integer-Optimization)
 
 v17.0.0 adds typed locals, parameters and Safe C23 slices to native DWARF 4. The built-in and intrinsic freeze continues. [M17 release details, archive, and benchmarks](M17-Native-DWARF-Types-and-Variable-Locations)

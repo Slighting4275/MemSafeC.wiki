@@ -27,8 +27,14 @@ Choose **Reject suggestions** or press **Escape** to end the build with the sour
 | Diagnostic on `main` | How to address it |
 |---|---|
 | `SC0008` unchecked object linking | Build the checked source modules together. |
+| `SC0029` malformed preprocessing input | Check macro parameters and argument counts, token pastes, and conditional expressions. |
+| `SC0124` invalid switch or case label | Use an integer constant case value that is unique after conversion. Mark intentional fallthrough from a nonempty case with `[[fallthrough]];`. |
 | `SC0219` invalid alignment operand | Use a complete object type in `alignof(type)` or `_Alignof(type)`. Expression operands report `SC0110`. |
 | `SC0221` jump crosses owned initialization | Move the label so both paths pass through the declaration, or put the owner in a scope the jump leaves. |
 | `SC0225` unproved buffer extent or built-in contract | Call the built-in directly with a proven byte extent or NUL-terminated string, as required by the operation. |
 | `SC0226` foreign call or function address | Supply a checked function definition as part of the build. |
+| `SC0233` incomplete record | Complete the record before using its layout, or use a borrowed pointer to the opaque type. |
 | `SC0241` retired `__unsafe` syntax | Use a checked slice, arena, or other verified operation as appropriate. |
+| `SC0242` duplicate `_Generic` association | Keep one entry for each compatible type and at most one `default`. |
+| `SC0243` no matching `_Generic` association | Add a compatible type or a `default` arm. |
+| `SC0244` invalid `_Generic` association type | Use a complete object type. A pointer to an incomplete type is allowed. |

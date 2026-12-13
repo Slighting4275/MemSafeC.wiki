@@ -33,7 +33,33 @@ M12 tracks the backing storage of slices, pointer aliases, and nested fields acr
 
 ## ISO C23 coverage
 
-`alignof(type)` and `_Alignof(type)` yield the target alignment as a `size_t` constant on both backends. They work in static assertions, bitfield widths, and static integer initializers. Full ISO C23 coverage is still in progress. Examples of open items include `_Generic`, standalone forward record declarations, and general constant expressions in array bounds. [Dialect coverage](https://github.com/Slighting4275/MemSafeC/blob/main/docs/SPEC.md#q2--dialect-surface--safec23h)
+Both backends support `alignof(type)` and `_Alignof(type)` in static assertions, bitfield widths, and static integer initializers. Fixed arrays accept checked integer constant bounds such as `2 * alignof(uint64_t)`. The resolved length determines layout and bounds checks.
+
+`_Generic` selects by type at compile time. Only the selected expression has runtime effects. In a `case` label, it must be an integer constant expression. Switches reject duplicate values after conversion to the promoted controlling type. Tagged-union narrowing comes from a matching label, and a nonempty case needs `[[fallthrough]];` to continue to the next label.
+
+`struct Tag;` and `union Tag;` declare incomplete record types. A file-scope struct can be completed later. A block-scope declaration introduces its own opaque tag. Borrowed pointers may name an incomplete type. Member access, `sizeof`, arrays of that type, and arena allocation require a complete definition.
+
+Function-like macros support variadic arguments, `__VA_OPT__`, `#` stringification, and `##` token pasting. Macro calls can supply expressions to `#if` and `#elif` and header names to `#include`. The expanded tokens go through the same safety checks as the rest of the source.
+
+```c
+#define ENTRY_CASE(n) _Generic((n), int: (n), default: 0)
+
+struct Entry;
+static int entry_id(const struct Entry *entry);
+
+struct Entry { int id; };
+static int entry_id(const struct Entry *entry) { return entry->id; }
+
+int main(void) {
+    struct Entry entry = { 7 };
+    switch (entry_id(&entry)) {
+        case ENTRY_CASE(7): return 0;
+        default: return 1;
+    }
+}
+```
+
+Save this as `entry.sc` and run `safec23 build --backend=filcc entry.sc -o entry` or use `--backend=native`. The program exits with status zero. [Dialect coverage](https://github.com/Slighting4275/MemSafeC/blob/main/docs/SPEC.md#q2--dialect-surface--safec23h) · [Preprocessor rules](https://github.com/Slighting4275/MemSafeC/blob/main/docs/SPEC.md#q3--preprocessor--system-headers)
 
 ## Verification
 
