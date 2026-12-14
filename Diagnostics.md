@@ -2,7 +2,7 @@
 
 ## Reviewing memory safety suggestions
 
-On `main`, interactive `build` and `verify-filc` commands can offer edits for supported safety errors. Use **Up** and **Down** to highlight a suggestion and **Enter** to apply it. MemSafeC checks the proposed edit against the whole build before offering it. Applying the edit saves the source, checks it again, and continues the same build.
+Starting in v20.0.0, interactive `build` and `verify-filc` commands can offer edits for supported safety errors. Use **Up** and **Down** to highlight a suggestion and **Enter** to apply it. MemSafeC checks the proposed edit against the whole build before offering it. Applying the edit saves the source, checks it again, and continues the same build.
 
 Choose **Reject suggestions** or press **Escape** to end the build with the source intact. Edit the source by hand, then run a fresh build. Noninteractive commands and `--no-review` use printed diagnostics. Macro expansions and included files need manual edits. [Compiler diagnostic guide](https://github.com/Slighting4275/MemSafeC/blob/main/docs/DIAGNOSTICS.md#reviewing-memory-safety-suggestions)
 
@@ -24,7 +24,7 @@ Choose **Reject suggestions** or press **Escape** to end the build with the sour
 
 `SC0014` was added in v13.0.0. Use `--fp-reassociate` once, without a value, with `build --backend=native`. [M13 FP SIMD and CLI options](M13-Floating-Point-SIMD)
 
-| Diagnostic on `main` | How to address it |
+| Diagnostic in v20.0.0 | How to address it |
 |---|---|
 | `SC0008` unchecked object linking | Build the checked source modules together. |
 | `SC0015` retained bounds checks outside a native build | Use `--retain-bounds-checks` with `build --backend=native`. [Native reference builds](Safety-Model#verification) |

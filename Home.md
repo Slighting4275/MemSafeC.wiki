@@ -2,15 +2,17 @@
 
 MemSafeC is a standalone compiler for **Safe C23**, a checked dialect of ISO C23. The compiler is written in C23 and built with Fil-C.
 
-The current release, **v19.0.0**, adds checked command-line arguments and native file and arena I/O for Apple Silicon and Intel Macs. Native Linux and macOS emit DWARF 5. [M19 release and verification](M19-Mach-O-Checked-Argv)
+The current release, **v20.0.0**, requires checked source. Replace `__unsafe` and `--link-obj` with checked source modules, and use lexical arenas for temporary allocation. [Migration guide and runnable example](Migrating-to-v20)
 
-**On `main`**, MemSafeC rejects `__unsafe` and unchecked foreign objects. Interactive builds can apply verified fixes for supported safety errors and continue compiling. The control-flow suite compares Fil-C, optimized native, and native with retained bounds checks. [Safety verification and replay](Safety-Model#verification) · [Reviewing safety suggestions](Diagnostics#reviewing-memory-safety-suggestions)
+Interactive builds can apply verified fixes for supported safety errors and continue compiling. The control-flow suite compares Fil-C, optimized native, and native with retained bounds checks. [Safety verification and replay](Safety-Model#verification) · [Reviewing safety suggestions](Diagnostics#reviewing-memory-safety-suggestions)
 
 The lifetime suite checks whether an arena-backed borrow passed through a helper in another source file stays valid across a reset. [Arena lifetime fuzzing](Safety-Model#arena-lifetime-fuzzing)
 
 Current C23 support includes alignment queries, checked constant array bounds, `_Generic` in integer `case` labels, standalone forward record declarations, and function-like macros. [Language rules and runnable example](Safety-Model#iso-c23-coverage)
 
 Both backends share the guarded byte-slice call sequence, and the compiler resolves brace-initializer destinations once. C arithmetic uses shared conversions for nominal and machine types. The standalone safety gate now uses the common test plan. [Compiler architecture](Architecture#shared-lowering-decisions-on-main)
+
+v19.0.0 added checked command-line arguments and native file and arena I/O for Apple Silicon and Intel Macs. Native Linux and macOS emit DWARF 5. [M19 release and verification](M19-Mach-O-Checked-Argv)
 
 v18.0.0 added the streaming Safe C23 `sc_pack` tool and improved native scalar loops for irregular integer workloads. [M18 release details, archive, and benchmarks](M18-Irregular-Integer-Optimization)
 
@@ -29,6 +31,7 @@ v12.0.0 completed M12 lifetime and escape hardening. [M12 lifetime rules and ver
 v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native Linux x86-64 and AArch64. [M11 debugging guide and gate results](M11-Native-Debugging)
 
 ## Wiki Pages
+- [Migrating to v20.0.0](Migrating-to-v20) covers checked source builds and lexical arenas.
 - [Architecture](Architecture): Compiler pipeline, MIR, and dual backends
 - [Safety Model](Safety-Model): Ownership, Polonius borrow checking, arenas, tagged unions, VRP, and Send/Sync
 - [Native Cross-Compilation](Native-Cross-Compilation): `TargetInfo`, SSA LIR, x86_64/AArch64 encoders, and ELF64 / PE32+ / Mach-O 64 linkers

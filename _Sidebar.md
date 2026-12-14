@@ -1,5 +1,6 @@
 ### MemSafeC Wiki
 - [Home](Home)
+- [Migrating to v20.0.0](Migrating-to-v20)
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Native Cross-Compilation](Native-Cross-Compilation)

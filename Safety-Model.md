@@ -1,10 +1,10 @@
 # Safety Model
 
-Memory safety for every accepted program is a release requirement. MemSafeC must prove memory access safe at compile time, check it before access at runtime, or reject the program. The rule covers both backends and library and FFI boundaries. This page describes the checked-build policy on `main`.
+Memory safety for every accepted program is a release requirement. MemSafeC must prove memory access safe at compile time, check it before access at runtime, or reject the program. The rule covers both backends and library and FFI boundaries. This page describes the checked-source policy in v20.0.0.
 
 ## Checked source and foreign boundaries
 
-MemSafeC rejects `__unsafe` blocks, declarations, and macro expansions (`SC0241`) and disables `--link-obj` (`SC0008`). Pass the checked source modules together when you build. FFI annotations document an interface. Calls to foreign functions and attempts to take their address are rejected (`SC0226`).
+MemSafeC rejects `__unsafe` blocks, declarations, and macro expansions (`SC0241`) and disables `--link-obj` (`SC0008`). Pass the checked source modules together when you build. FFI annotations document an interface. The checker rejects calls to foreign functions and attempts to take their addresses (`SC0226`). [Migrating to v20.0.0](Migrating-to-v20)
 
 Use lexical arenas for checked allocation. Byte I/O and memory built-ins require proven extents. For byte-slice arguments written as `&view[i]`, both backends also check the starting index and remaining byte count before `sc_memcpy`, `sc_memset`, `sc_memcmp`, `sc_write_stdout`, and `sc_read_fd`. `sc_pack` uses this checked path for its output. [Diagnostics and verified edits](Diagnostics)
 
