@@ -27,4 +27,6 @@ MemSafeC (`safec23`) is structured as strictly decoupled passes written in ISO C
 
 ## Test plan
 
-`tests/test_plan.c` selects the steps for `make safety-test`, `make test`, `make pre-tag`, and `make fuzz`. Build the workflow runner with `make safety-test`, then use `build/tests/filcc_workflows suite list safety` to print the safety steps. Cross-target workflows share launcher policy and report known Wine socket diagnostics separately from program stderr.
+`tests/test_plan.c` selects the steps for `make safety-test`, `make test`, `make pre-tag`, and `make fuzz`. Build the workflow runner with `make safety-test`, then use `build/tests/filcc_workflows suite list safety` to print the safety steps. Cross-target workflows share launcher policy. Failed assertions identify each exit status, stdout, or stderr mismatch and print a shell-quoted replay command. The runner reports known Wine socket diagnostics separately from program stderr.
+
+Run `make codegen-identity IDENTITY_BASELINE_REV=1e45e6c` to build a baseline in an isolated directory and compare it with the working compiler. The log records both commit IDs and marks working-tree changes. The baseline build accepts compiler wrappers through `FILCC`. For a saved compiler binary, use `IDENTITY_BASELINE`.
