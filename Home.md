@@ -10,6 +10,8 @@ The lifetime suite checks whether an arena-backed borrow passed through a helper
 
 Current C23 support includes alignment queries, checked constant array bounds, `_Generic` in integer `case` labels, standalone forward record declarations, and function-like macros. [Language rules and runnable example](Safety-Model#iso-c23-coverage)
 
+Both backends share the guarded byte-slice call sequence, and the compiler resolves brace-initializer destinations once. C arithmetic uses shared conversions for nominal and machine types. The standalone safety gate now uses the common test plan. [Compiler architecture](Architecture#shared-lowering-decisions-on-main)
+
 v18.0.0 added the streaming Safe C23 `sc_pack` tool and improved native scalar loops for irregular integer workloads. [M18 release details, archive, and benchmarks](M18-Irregular-Integer-Optimization)
 
 v17.0.0 adds typed locals, parameters and Safe C23 slices to native DWARF 4. The built-in and intrinsic freeze continues. [M17 release details, archive, and benchmarks](M17-Native-DWARF-Types-and-Variable-Locations)

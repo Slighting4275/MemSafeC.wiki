@@ -6,7 +6,7 @@ Memory safety for every accepted program is a release requirement. MemSafeC must
 
 MemSafeC rejects `__unsafe` blocks, declarations, and macro expansions (`SC0241`) and disables `--link-obj` (`SC0008`). Pass the checked source modules together when you build. FFI annotations document an interface. Calls to foreign functions and attempts to take their address are rejected (`SC0226`).
 
-Use lexical arenas for checked allocation. Byte I/O, including `sc_write_stdout`, requires a proven extent. `sc_pack` uses this checked path to write compressed and decompressed data. [Diagnostics and verified edits](Diagnostics)
+Use lexical arenas for checked allocation. Byte I/O and memory built-ins require proven extents. For byte-slice arguments written as `&view[i]`, both backends also check the starting index and remaining byte count before `sc_memcpy`, `sc_memset`, `sc_memcmp`, `sc_write_stdout`, and `sc_read_fd`. `sc_pack` uses this checked path for its output. [Diagnostics and verified edits](Diagnostics)
 
 ## Ownership & Deterministic Destruction
 - `T *_Owned` transfers ownership on move; use-after-move (`SC0302`) and uninitialized reads (`SC0301`) are rejected at compile time.
