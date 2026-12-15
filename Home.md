@@ -2,9 +2,9 @@
 
 MemSafeC is a standalone compiler for **Safe C23**, a checked dialect of ISO C23. The compiler is written in C23 and built with Fil-C.
 
-The current release, **v20.0.1**, fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [GitHub release](https://github.com/Slighting4275/MemSafeC/releases/tag/v20.0.1) · [GitLab release](https://gitlab.com/Slighting4275/MemSafeC/-/releases/v20.0.1)
+The current release, **v20.0.2**, provides a source archive that builds a compiler reporting `20.0.2` through `--version`, `-V`, and `--help`. [GitHub release](https://github.com/Slighting4275/MemSafeC/releases/tag/v20.0.2) · [GitLab release](https://gitlab.com/Slighting4275/MemSafeC/-/releases/v20.0.2)
 
-Builds from `main` report `20.0.1` through `--version`, `-V`, and `--help`. Builds from the published `v20.0.1` source archive display the original `19.0.0` banner. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
+**v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
 Starting with v20.0.0, MemSafeC requires checked source. Replace `__unsafe` and `--link-obj` with checked source modules, and use lexical arenas for temporary allocation. [Migration guide and runnable example](Migrating-to-v20)
 
