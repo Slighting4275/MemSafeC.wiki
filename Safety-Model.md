@@ -63,9 +63,9 @@ Save this as `entry.sc` and run `safec23 build --backend=filcc entry.sc -o entry
 
 ## Verification
 
-GitHub Actions runs the focused Linux safety suite on pull requests and pushes to `main` and retains `safety-test.log`. The Linux gate and macOS smoke build share one checksum-pinned Fil-C setup. [Linux safety workflow](https://github.com/Slighting4275/MemSafeC/actions/workflows/safety.yml)
+GitHub Actions runs `make safety-validation` on Linux for pull requests and pushes to `main`. The workflow saves the source manifest, environment, and gate results as Markdown and JSON. Tag packaging depends on the Linux gate and both macOS smoke jobs. [Linux safety workflow](https://github.com/Slighting4275/MemSafeC/actions/workflows/safety.yml)
 
-`make safety-test` covers rejected programs, retained bounds traps, the `sc_pack` round trip, and focused generated cases. `make test` runs the full Linux-hosted compiler and cross-target matrix. `make fuzz` runs compiler mutation tests and all three runtime suites. [Latest verification results](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md#verified)
+`make safety-test` covers rejected programs, retained bounds traps, the `sc_pack` round trip, and focused generated cases. The Fil-C-only plan adds reference interpreters, bounded models, and proof certificate checks. The legacy `make test` matrix retains historical external-compiler comparisons. [Safety verification and measured results](Safety-Verification)
 
 `make fuzz-runtime` defaults to 132 generated slice, arena, and ownership cases on Fil-C and optimized native. The control-flow suite adds tagged-union dispatch and fallthrough, arena resets on one branch, conditional moves and drops, and loops that shorten a slice after a guard. Each control-flow case has to match the expected output, bounds trap, or compiler diagnostic in Fil-C, optimized native, and native with retained bounds checks.
 

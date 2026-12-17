@@ -6,6 +6,8 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
+Development builds include a Fil-C-only validation plan, independent reference interpreters, bounded state models, and a standalone Core 1 certificate verifier. The guarded-global checker follows resolved bindings, and the C arena runtime handles allocation padding and overflow. [Safety verification](Safety-Verification)
+
 Starting with v20.0.0, MemSafeC requires checked source. Replace `__unsafe` and `--link-obj` with checked source modules, and use lexical arenas for temporary allocation. [Migration guide and runnable example](Migrating-to-v20)
 
 Interactive builds can apply verified fixes for supported safety errors and continue compiling. The control-flow suite compares Fil-C, optimized native, and native with retained bounds checks. [Safety verification and replay](Safety-Model#verification) · [Reviewing safety suggestions](Diagnostics#reviewing-memory-safety-suggestions)
@@ -38,6 +40,7 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 - [Migrating to v20.0.0](Migrating-to-v20) covers checked source builds and lexical arenas.
 - [Architecture](Architecture): Compiler pipeline, MIR, and dual backends
 - [Safety Model](Safety-Model): Ownership, Polonius borrow checking, arenas, tagged unions, VRP, and Send/Sync
+- [Safety Verification](Safety-Verification) covers reproducible gates, measured results, and proof scope.
 - [Native Cross-Compilation](Native-Cross-Compilation): `TargetInfo`, SSA LIR, x86_64/AArch64 encoders, and ELF64 / PE32+ / Mach-O 64 linkers
 - [M10 Native Optimization](M10-Native-Optimization): Inlining, multi-slice SIMD, CPU feature options, and verified benchmarks
 - [M11 Native Debugging](M11-Native-Debugging): DWARF 4, unwind tables, GDB examples, and release verification
