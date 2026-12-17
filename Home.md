@@ -6,7 +6,7 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
-All nine Fil-C validation gates passed for development commit `3f12a73`. Both backends preserve the nine-byte packed integer pair, and the Core 1 model has machine-checked fixed-array read and write bounds. Same-commit physical target qualification remains open. [Safety verification](Safety-Verification) · [Packed record layout](https://github.com/Slighting4275/MemSafeC/blob/3f12a73a82f41822b3c1cac66204ebad5d3a2d53/docs/PACKED_LAYOUT.md)
+All nine Fil-C validation gates passed for development commit `03a98de`. The standalone checker validated six production first-pass LIR transformations across their Word64 input domains and matched six linked x86-64 function bodies. The packed integer pair still occupies nine bytes. Same-commit physical target qualification remains open. [Safety verification](Safety-Verification) · [Translation validation](https://github.com/Slighting4275/MemSafeC/blob/03a98deea287098fe5ceed88c526af6f847d8122/docs/TRANSLATION_VALIDATION.md) · [Packed record layout](https://github.com/Slighting4275/MemSafeC/blob/3f12a73a82f41822b3c1cac66204ebad5d3a2d53/docs/PACKED_LAYOUT.md)
 
 Starting with v20.0.0, MemSafeC requires checked source. Replace `__unsafe` and `--link-obj` with checked source modules, and use lexical arenas for temporary allocation. [Migration guide and runnable example](Migrating-to-v20)
 
