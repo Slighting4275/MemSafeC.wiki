@@ -6,7 +6,7 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
-Development builds include a Fil-C-only validation plan, independent reference interpreters, bounded state models, and a standalone Core 1 certificate verifier. The guarded-global checker follows resolved bindings, and the C arena runtime handles allocation padding and overflow. [Safety verification](Safety-Verification)
+All nine Fil-C validation gates passed for development commit `c389bdd`. The work adds Core 4 ownership and cleanup comparisons, bounded Core 5 mutex scheduling, and a machine-checked fixed-array read theorem for the Core 1 model. Physical target qualification remains open. [Safety verification](Safety-Verification)
 
 Starting with v20.0.0, MemSafeC requires checked source. Replace `__unsafe` and `--link-obj` with checked source modules, and use lexical arenas for temporary allocation. [Migration guide and runnable example](Migrating-to-v20)
 
