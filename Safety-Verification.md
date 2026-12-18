@@ -4,15 +4,25 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
-Implementation `8bfda55` passed all nine gates with zero omitted cases. The release command returned status 2 because physical target evidence for the same commit is incomplete. Linux x86-64 ran on hardware, Linux AArch64 under QEMU and Windows x86-64 under Wine. Both macOS targets were cross-built only.
+[Implementation `0b9c208`](General-Derivation) passed all nine gates with zero omitted cases. The validation reporter returned 1 and Make returned 2 because physical target evidence for the same commit is incomplete. Linux x86-64 ran on hardware, Linux AArch64 under QEMU and Windows x86-64 under Wine. Both macOS targets were cross-built only.
 
-[Recursive borrow analysis](Verified-Summary-Scaling) explains the algorithm, benchmark tradeoffs and how to run `make verify-summary-equivalence`. The verification inventory covers 1,321 production definitions, including 55 conditional whole-source refinements. Complete executable proofs remain at zero.
+[General derivation](General-Derivation) checks active scalar locals at 601 points in 11 function graphs. All 2,928 historical code-generation comparisons matched the parent. Two clean source builds replayed the certificates. Host compiler binaries still vary across builds.
+
+[Frontend simulation](Frontend-Simulation) checks conditional induction and compares 24 combined execution paths with safety MIR. [Jumps and cleanup](Statement-Semantics) covers 64 executions and 10,556 ordered MIR events. All 269 historical decisions and diagnostics matched the parent. The inventory includes 71 conditional whole-source refinements across 1,324 production definitions. Complete executable proofs remain at zero.
+
+[Expression order and cleanup](Expression-Semantics) covers nested ranges, computed destinations and scalar calls.
+
+[Recursive borrow analysis](Verified-Summary-Scaling) explains the earlier optimization. The paired CPU 3 benchmark for 16 leaves measured 4.534 ms on the parent and 4.465 ms on this candidate. C23 emission on CPU 7 remained about 6% slower in two repeated comparisons.
 
 ## Reproduce the checks
 
 Run the following from a clean checkout with Fil-C installed at `/opt/fil/bin/filcc`.
 
 ```console
+make verify-general-derivation
+make verify-primitive-refinement
+make verify-frontend-simulation
+make verify-statement-semantics
 make verify-validator-soundness
 make verify-validator-refinement
 make verify-validator-acceptance

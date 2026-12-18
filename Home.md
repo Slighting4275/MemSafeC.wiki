@@ -6,7 +6,17 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
-**On main, unreleased** — [Recursive borrow analysis](Verified-Summary-Scaling) ran 22.56× faster on the 16-leaf recursive benchmark. All 189 historical borrowing decisions and diagnostics matched. [Safety verification](Safety-Verification) covers the nine passing gates and pending physical target qualification.
+**On main, unreleased** — [Assignment order and scalar initialization](General-Derivation) walks through the three assignments that print `123456789` and explains how the checker follows a local across branches and cleanup.
+
+[Primitive refinement](Primitive-Refinement) covers direct and cast subscript calls. Both backends print `123456` for that example.
+
+[Deferred reads and frontend simulation](Frontend-Simulation) shows why both backends now build the constant-return example and print `3`.
+
+[Jumps and cleanup](Statement-Semantics) explains how to fix a jump into a sibling block and which variable a deferred expression reads.
+
+[Expression order and cleanup](Expression-Semantics) explains which slice bounds run first and how safety checks track an owned replacement through a returned pointer.
+
+[Recursive borrow analysis](Verified-Summary-Scaling) ran 22.56× faster on the 16-leaf recursive benchmark. All 189 historical borrowing decisions and diagnostics matched. [Safety verification](Safety-Verification) covers the nine passing gates and pending physical target qualification.
 
 Starting with v20.0.0, MemSafeC requires checked source. Replace `__unsafe` and `--link-obj` with checked source modules, and use lexical arenas for temporary allocation. [Migration guide and runnable example](Migrating-to-v20)
 
