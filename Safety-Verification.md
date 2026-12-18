@@ -1,6 +1,6 @@
 # Safety Verification
 
-The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have explicitly partial coverage. Each entry links to the implementation, existing regressions, mathematical assumptions, and the acceptance criteria that remain. The certificate verifiers are written in strict C23 and built with Fil-C, like the compiler and the other verification tools. [Verification dashboard](https://github.com/Slighting4275/MemSafeC/blob/7d5dcda0f1df7a439aa3f5997f11a6fbba8a5418/docs/VERIFICATION_STATUS.md) · [ABI and allocator qualification](https://github.com/Slighting4275/MemSafeC/blob/fe273c44e2629de56e20606fbaf6013104265c5a/docs/NATIVE_ABI_CORRESPONDENCE.md)
+The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have explicitly partial coverage. Each entry links to the implementation, existing regressions, mathematical assumptions, and the acceptance criteria that remain. The certificate verifiers are written in strict C23 and built with Fil-C, like the compiler and the other verification tools. [Verification dashboard](https://github.com/Slighting4275/MemSafeC/blob/df3ccf6e80319bb51818b90627d51035d12f01da/docs/VERIFICATION_STATUS.md) · [Arena and register allocation correspondence](https://github.com/Slighting4275/MemSafeC/blob/641a6457156e385a78ac55e6dc2e6413d4966d25/docs/ARENA_REGALLOC_CORRESPONDENCE.md)
 
 ## Reproduce the checks
 
@@ -10,6 +10,7 @@ Run the following from a clean checkout with Fil-C installed at `/opt/fil/bin/fi
 make verify-validator-soundness
 make verify-validator-refinement
 make verify-validator-acceptance
+make verify-proofs
 make -j4 safety-validation
 VERIFY_CROSS=1 make -j4 release-validation
 ```
@@ -18,7 +19,7 @@ The acceptance command replays the model proof, the six earlier function refinem
 
 ## Measured development results
 
-All nine gates passed with zero omissions for clean candidate `fe273c4`. Execution used physical Linux x86-64, QEMU AArch64 and Wine Win64. Both macOS targets were cross-built and decoded. A Fil-C rebuild from the extracted source matched four preprocessed proof subjects, 40 target probe binaries, and all 16 expected sealed translation outcomes. [Source commit](https://github.com/Slighting4275/MemSafeC/commit/fe273c44e2629de56e20606fbaf6013104265c5a) · [Machine-readable report](https://github.com/Slighting4275/MemSafeC/blob/7d5dcda0f1df7a439aa3f5997f11a6fbba8a5418/docs/verification/fe273c4.json)
+All nine gates passed with zero omissions for clean candidate `641a645`. Execution used physical Linux x86-64, QEMU AArch64 and Wine Win64. Both macOS targets were cross-built and decoded. A Fil-C rebuild from the extracted source matched six preprocessed proof subjects and 44 target probe binaries, including four supplemental arena lifecycle probes. Independently rebuilt checkers replayed all 16 sealed translation outcomes and the register allocation bundle. [Source commit](https://github.com/Slighting4275/MemSafeC/commit/641a6457156e385a78ac55e6dc2e6413d4966d25) · [Machine-readable report](https://github.com/Slighting4275/MemSafeC/blob/df3ccf6e80319bb51818b90627d51035d12f01da/docs/verification/641a645.json) · [Previous candidate](https://github.com/Slighting4275/MemSafeC/blob/7d5dcda0f1df7a439aa3f5997f11a6fbba8a5418/docs/verification/fe273c4.json)
 
 | Evidence | Result |
 | --- | --- |
@@ -28,6 +29,8 @@ All nine gates passed with zero omissions for clean candidate `fe273c4`. Executi
 | Packed record layout | Size 9, alignment 1, field offsets 0 and 1, and array stride 9. Packed copies and by-value calls passed on Fil-C, native x86-64, QEMU AArch64 and Wine Win64. |
 | Native frame and arena alignment | 80 decoded frames across five targets and two configurations. Direct execution on Linux x86-64 and execution under QEMU AArch64 and Wine Win64 each produced 23 observations per configuration. Both macOS targets have cross-build and frame decoding evidence. |
 | Alignment arithmetic | Seven conditional affine obligations and four padding induction cases checked. The production extent helper was exercised at 20,607 residues, and 42 Fil-C runtime arena requests covered alignments from 1 through 64 bytes. |
+| Arena lifecycle model and source | 16 ownership rules and four affine implications checked. The source checker covered five C runtime helpers, six whole native helpers including both storage planners, and three native lowering sites. The chain and service induction stays conditional on the operating-system contracts. |
+| Production register allocation | Three scalar allocation subjects accepted and one unsupported. The linked x86-64 checker independently evaluated one accepted function. Two invalid allocations were rejected. |
 | Native spills and aggregate ABI | Decoded 137 spill stores, 195 reloads and 116 homes observed across a nested call in five target descriptions and two configurations. Selected checks cover mixed arguments and results, including compact Apple ARM64 HFA stack fallback. |
 | Production allocator source refinement | Two C23 storage-planning functions checked from the preprocessed release input. Two source mutations rejected. |
 | Allocation and cleanup failures | Linux native initial mapping and later growth fault checks passed. An injected release failure trapped before reset continued. The Fil-C C arena aborted on injected header and backing allocation failures and released partial metadata when needed. |
