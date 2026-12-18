@@ -1,6 +1,12 @@
 # Safety Verification
 
-The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have explicitly partial coverage. Each entry links to the implementation, existing regressions, mathematical assumptions, and the acceptance criteria that remain. The certificate verifiers are written in strict C23 and built with Fil-C, like the compiler and the other verification tools. [Verification dashboard](https://github.com/Slighting4275/MemSafeC/blob/c9da9c83f5d2dc12294b6c962db3fbfbdff5d04f/docs/VERIFICATION_STATUS.md) · [MSC-024 frontend cleanup](https://github.com/Slighting4275/MemSafeC/blob/fcc7b594393a8dbe821a6d1ccbb464b6e2b3825b/docs/FRONTEND_CLEANUP.md) · [MSC-024 arena composition](https://github.com/Slighting4275/MemSafeC/blob/f9fcf8d7c133621511d97934ac84391bcee6421a/docs/ARENA_COMPOSITION.md) · [Native arena refinement](https://github.com/Slighting4275/MemSafeC/blob/32ad56d2ae930a8b47762f6fd1e25d6923110510/docs/NATIVE_ARENA_REFINEMENT.md)
+The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have explicitly partial coverage. Each entry links to the implementation, existing regressions, mathematical assumptions, and the acceptance criteria that remain. The certificate verifiers are written in strict C23 and built with Fil-C, like the compiler and the other verification tools. [Verification dashboard](https://github.com/Slighting4275/MemSafeC/blob/main/docs/VERIFICATION_STATUS.md) · [MSC-024 frontend cleanup](https://github.com/Slighting4275/MemSafeC/blob/fcc7b594393a8dbe821a6d1ccbb464b6e2b3825b/docs/FRONTEND_CLEANUP.md) · [MSC-024 arena composition](https://github.com/Slighting4275/MemSafeC/blob/f9fcf8d7c133621511d97934ac84391bcee6421a/docs/ARENA_COMPOSITION.md) · [Native arena refinement](https://github.com/Slighting4275/MemSafeC/blob/32ad56d2ae930a8b47762f6fd1e25d6923110510/docs/NATIVE_ARENA_REFINEMENT.md)
+
+## Current development results
+
+Implementation `8bfda55` passed all nine gates with zero omitted cases. The release command returned status 2 because physical target evidence for the same commit is incomplete. Linux x86-64 ran on hardware, Linux AArch64 under QEMU and Windows x86-64 under Wine. Both macOS targets were cross-built only.
+
+[Recursive borrow analysis](Verified-Summary-Scaling) explains the algorithm, benchmark tradeoffs and how to run `make verify-summary-equivalence`. The verification inventory covers 1,321 production definitions, including 55 conditional whole-source refinements. Complete executable proofs remain at zero.
 
 ## Reproduce the checks
 
@@ -17,7 +23,7 @@ VERIFY_CROSS=1 make -j4 release-validation
 
 The acceptance command replays the model proof, the six earlier function refinements and the source checks for the direct LIR acceptance path. The release command adds Linux AArch64 execution under QEMU, Windows x86-64 execution under Wine, and QEMU vector probes. The report directory under `build/verification.*/` records the commit, source manifests, environment, commands, and results. The release command returns a failure status when required qualification evidence is missing, even when every executed gate passes. [Validation guide](https://github.com/Slighting4275/MemSafeC/blob/d6d9b75568557761a021fbe7c19b001946a01a7b/docs/SAFETY_VALIDATION.md)
 
-## Measured development results
+## Earlier frontend cleanup results
 
 All nine gates passed with zero omissions for clean candidate `fcc7b59`. Execution used physical Linux x86-64, QEMU AArch64 and Wine Win64. Both macOS targets were cross-built and decoded. The extracted Fil-C build reproduced twelve preprocessed proof subjects, nine LIR snapshots, both linked Linux lifecycle images and 44 cross-target binaries. Independently rebuilt checkers replayed all 16 sealed translation outcomes, including four expected unsupported outcomes, plus the register allocation bundle, both arena configurations and cleanup source rules. Both source archives and the local review archive reproduced byte for byte, with 265 package checksums verified. [Source commit](https://github.com/Slighting4275/MemSafeC/commit/fcc7b594393a8dbe821a6d1ccbb464b6e2b3825b) · [Machine-readable report](https://github.com/Slighting4275/MemSafeC/blob/c9da9c83f5d2dc12294b6c962db3fbfbdff5d04f/docs/verification/fcc7b59.json) · [Measured reproduction record](https://github.com/Slighting4275/MemSafeC/blob/c9da9c83f5d2dc12294b6c962db3fbfbdff5d04f/docs/verification/fcc7b59.md) · [Previous candidate](https://github.com/Slighting4275/MemSafeC/blob/da6bbe08e741ba9ad9ec00a29004e5a4c2a19722/docs/verification/f9fcf8d.json)
 

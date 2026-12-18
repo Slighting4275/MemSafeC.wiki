@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [Recursive borrow analysis](Verified-Summary-Scaling)
 - [Native Cross-Compilation](Native-Cross-Compilation)
 - [M10 Native Optimization](M10-Native-Optimization)
 - [M11 Native Debugging](M11-Native-Debugging)

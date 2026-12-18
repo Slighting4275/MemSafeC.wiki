@@ -6,7 +6,7 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
-All nine Fil-C validation gates passed for clean candidate `fcc7b59` with zero omissions. MSC-024 gains conditional frontend exit-plan selection, initialization and ownership dataflow, cleanup guard and arena destruction correspondence. The proof gate checks 26 production function bodies and eight scoped dispatch sites. Seven observed arena optimizer instances, all nine dedicated native helper checks and 44 concrete linked scenarios retain their original scope. Full frontend-to-binary refinement and same-commit physical target qualification remain open. [Safety verification](Safety-Verification) · [Frontend cleanup proof](https://github.com/Slighting4275/MemSafeC/blob/fcc7b594393a8dbe821a6d1ccbb464b6e2b3825b/docs/FRONTEND_CLEANUP.md) · [Candidate report](https://github.com/Slighting4275/MemSafeC/blob/c9da9c83f5d2dc12294b6c962db3fbfbdff5d04f/docs/verification/fcc7b59.json)
+**On main, unreleased** — [Recursive borrow analysis](Verified-Summary-Scaling) ran 22.56× faster on the 16-leaf recursive benchmark. All 189 historical borrowing decisions and diagnostics matched. [Safety verification](Safety-Verification) covers the nine passing gates and pending physical target qualification.
 
 Starting with v20.0.0, MemSafeC requires checked source. Replace `__unsafe` and `--link-obj` with checked source modules, and use lexical arenas for temporary allocation. [Migration guide and runnable example](Migrating-to-v20)
 
