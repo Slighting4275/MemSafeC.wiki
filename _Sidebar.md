@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD14 overwrite cleanup](Projected-Overwrite-Cleanup)
 - [GD13 partial writes and cleanup](Partial-Writes-and-Cleanup)
 - [GD12 arena release and partial failures](Arena-Release-Authority)
 - [GD10 reference substitution](Destructor-Reference-Substitution)

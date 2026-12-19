@@ -6,7 +6,9 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
-**Unreleased on `main`**. GD13 makes both backends report the completed prefix in the Linux short-write probe and follows the actual destructor before arena reset. All nine local qualification gates passed. MSC-024 remains partial. [GD13 partial writes and cleanup](Partial-Writes-and-Cleanup)
+**Unreleased on `main`** — GD14 corrects how the compiler tracks a destructor that updates another object after an owned field is replaced. Follow the three reads in each loop iteration and replay the checks. [GD14 overwrite cleanup](Projected-Overwrite-Cleanup)
+
+[GD13 partial writes and cleanup](Partial-Writes-and-Cleanup) explains how both backends report the completed prefix in the Linux short-write probe and follows the destructor before arena reset.
 
 [GD12 arena release and partial failures](Arena-Release-Authority) explains which references remain usable across reset and what can survive a failed write or close.
 
