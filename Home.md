@@ -6,7 +6,9 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
-**Unreleased on `main`** — [When can a parent write again?](Loan-Multiplicity) follows two references created by the same line of code. Try both exit sequences and see why an early write triggers `SC0401`.
+**Unreleased on `main`** — [Why cleanup keeps a borrow live](Hidden-Cleanup-Reads) shows how a deferred print can conflict with a later write. Try the inner-scope fix and follow a pointer update through a loop.
+
+[When can a parent write again?](Loan-Multiplicity) follows two references created by the same line of code. Try both exit sequences and see why an early write triggers `SC0401`.
 
 [Ownership across loop iterations](Ownership-Loops) follows GD5 and GD6 through a move, an arena reset and final cleanup. See why a child reference survives the reset and when its parent can write again.
 
