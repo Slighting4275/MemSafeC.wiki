@@ -4,6 +4,8 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+[GD16](Repeated-Arena-Allocations) passed all nine local gates with zero omissions on `773f444`. It preserves older references across repeated arena allocations and proves that alignment padding fits the reserved space. The walkthrough covers the production regression and independent certificate replay.
+
 GD15 passed all nine local gates with zero omissions on `8c61e71`. The checks cover disjoint storage intervals, weak updates, cleanup demand and stream ownership across descriptor reuse. All 321 saved decisions matched GD14. [Replay the checks](Storage-and-Stream-Proofs) · [Gate results](https://github.com/Slighting4275/MemSafeC/blob/7c0429cb9a376333146246b56476fc27fb8be1a2/docs/verification/gd15/gates.json)
 
 GD14 passed all nine local gates with zero omissions on `24d21b4`. The compiler now tracks the old destructor’s effects after the replacement store. The example printed `199299399` on Linux x86-64, under AArch64 QEMU and under Windows Wine. The two macOS targets were cross-built. [GD14 walkthrough](Projected-Overwrite-Cleanup) · [Gate results](https://github.com/Slighting4275/MemSafeC/blob/e224e806f74d716dee3760a4bf3093906c710e20/docs/verification/gd14/gates.json)
