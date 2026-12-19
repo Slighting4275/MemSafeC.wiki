@@ -6,7 +6,9 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
-**Unreleased on `main`** — [Why cleanup keeps a borrow live](Hidden-Cleanup-Reads) shows how a deferred print can conflict with a later write. Try the inner-scope fix and follow a pointer update through a loop.
+**Unreleased on `main`** — GD9 checks how a destructor reads and writes through nested references. See the source example, replay commands and borrowing performance measurements. [GD9 storage correspondence](Storage-Correspondence)
+
+[Why cleanup keeps a borrow live](Hidden-Cleanup-Reads) shows how a deferred print can conflict with a later write. Try the inner-scope fix and follow a pointer update through a loop.
 
 [When can a parent write again?](Loan-Multiplicity) follows two references created by the same line of code. Try both exit sequences and see why an early write triggers `SC0401`.
 

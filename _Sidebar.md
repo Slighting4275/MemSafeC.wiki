@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD9 storage correspondence](Storage-Correspondence)
 - [Why cleanup keeps a borrow live](Hidden-Cleanup-Reads)
 - [When can a parent write again?](Loan-Multiplicity)
 - [Ownership across loop iterations](Ownership-Loops)

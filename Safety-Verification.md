@@ -4,6 +4,8 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+GD9 passed all nine local gates with zero omissions at `756decb`. The independent checker derives nested reference holders and checks a guarded destructor read and integer write. The supplemental sibling-reference copy still lacks production origin propagation. MSC-024 remains partial. [GD9 replay and proof scope](Storage-Correspondence)
+
 [GD8 alias-sensitive updates](Hidden-Cleanup-Reads) passed all nine gates with zero omissions at `d307b29`. The checker compares required references at 229 solver boundaries, including destructor and deferred reads. All 269 historical borrowing decisions and 2,928 code-generation comparisons matched GD7. MSC-024 remains partial pending broader proof coverage, physical runs and independent review.
 
 [GD7 loan multiplicity](Loan-Multiplicity) passed all nine local gates with zero omissions at `cfbea8e`. All 269 historical borrowing decisions and 2,928 code-generation comparisons matched GD6. The proof covers a specific loop with two surviving shared loans. MSC-024 remains partial.
