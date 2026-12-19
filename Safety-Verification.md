@@ -4,6 +4,8 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+[GD7 loan multiplicity](Loan-Multiplicity) passed all nine local gates with zero omissions at `cfbea8e`. All 269 historical borrowing decisions and 2,928 code-generation comparisons matched GD6. The proof covers a specific loop with two surviving shared loans. MSC-024 remains partial.
+
 [GD6 projected ownership](Ownership-Loops) passed all nine local gates with zero omissions at `30021c9`. All 2,928 code-generation comparisons matched GD5. MSC-024 remains partial. Linux AArch64 and Windows x86-64 ran under QEMU and Wine respectively. Both macOS targets were cross-built. Those four targets still need same-source physical runs, and independent external review remains open.
 
 [GD4 condition witnesses](Condition-Witnesses) passed all nine local gates with zero omissions at `adac849`. All 269 borrowing decisions and 2,928 code-generation comparisons matched GD3. The release reporter returned 1 and Make returned 2 because same-source physical evidence is incomplete. Independent external review remains open.

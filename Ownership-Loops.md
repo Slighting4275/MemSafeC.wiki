@@ -1,5 +1,7 @@
 # Ownership across loop iterations
 
+For the next example, see [two surviving references from one loop site](Loan-Multiplicity).
+
 Why can one pointer survive an arena reset while another expires? In the [GD6 source](https://github.com/Slighting4275/MemSafeC/blob/5180fe8c2f477f4726bad91fd882fa33c9aa09c7/verification/gd6.sc), `q` points into the arena. The child reference `c` points through its parent `p` to a field of the outer record. Copying the integer from `*q` into `*c` leaves those storage lifetimes separate.
 
 The [GD5 example](https://github.com/Slighting4275/MemSafeC/blob/5180fe8c2f477f4726bad91fd882fa33c9aa09c7/docs/DYNAMIC_OWNERSHIP.md) tracks which version of an owned pair needs cleanup after a move or replacement. GD6 adds a child reference that stays live across iterations and a shorter borrow that travels inside a temporary.

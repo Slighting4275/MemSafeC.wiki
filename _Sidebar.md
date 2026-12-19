@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [When can a parent write again?](Loan-Multiplicity)
 - [Ownership across loop iterations](Ownership-Loops)
 - [Loop conditions and witness replay](Condition-Witnesses)
 - [Branch decisions and cleanup](Cross-Projection)
