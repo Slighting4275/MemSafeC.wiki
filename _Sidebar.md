@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD10 reference substitution](Destructor-Reference-Substitution)
 - [GD9 storage correspondence](Storage-Correspondence)
 - [Why cleanup keeps a borrow live](Hidden-Cleanup-Reads)
 - [When can a parent write again?](Loan-Multiplicity)

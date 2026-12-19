@@ -4,7 +4,11 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
-GD9 passed all nine local gates with zero omissions at `756decb`. The independent checker derives nested reference holders and checks a guarded destructor read and integer write. The supplemental sibling-reference copy still lacks production origin propagation. MSC-024 remains partial. [GD9 replay and proof scope](Storage-Correspondence)
+GD10 passed all nine local gates with zero omissions at `25a7274`. It automatically derives both surviving origin masks required by the guarded destructor copy, verifies the post-cleanup conflict regressions, and extends loop and runtime failure evidence. The 330-byte standalone certificate rejected 661 malformed inputs. All 321 historical saved decisions and 2,928 code-generation comparisons matched. [GD10 replay and proof scope](Destructor-Reference-Substitution) · [Gate report](https://github.com/Slighting4275/MemSafeC/blob/15e53f57a046261196d229ae878c655edea37d02/docs/verification/gd10/gates.json)
+
+MSC-024 remains partial. The release reporter returned 1 and Make returned 2 because same-source physical qualification is pending. Linux x86-64 ran on hardware, Linux AArch64 under QEMU and Windows x86-64 under Wine. Both macOS architectures were cross-built. Complete runtime service correspondence and independent external review remain open. [Original acceptance requirements](https://github.com/Slighting4275/MemSafeC/blob/15e53f57a046261196d229ae878c655edea37d02/docs/verification/gd10/completion.tsv)
+
+GD9 passed all nine local gates with zero omissions at `756decb`. Its independent checker derives nested reference holders and checks a guarded destructor read and integer write. The sibling-reference copy discrepancy identified by GD9 is corrected by GD10 in the admitted projected-copy domain. [GD9 historical replay and proof scope](Storage-Correspondence)
 
 [GD8 alias-sensitive updates](Hidden-Cleanup-Reads) passed all nine gates with zero omissions at `d307b29`. The checker compares required references at 229 solver boundaries, including destructor and deferred reads. All 269 historical borrowing decisions and 2,928 code-generation comparisons matched GD7. MSC-024 remains partial pending broader proof coverage, physical runs and independent review.
 
