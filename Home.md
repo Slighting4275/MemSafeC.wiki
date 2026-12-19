@@ -6,6 +6,8 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
+**Unreleased on `main`** — [Ownership across loop iterations](Ownership-Loops) follows GD5 and GD6 through a move, an arena reset and final cleanup. See why a child reference survives the reset and when its parent can write again.
+
 **Unreleased on `verification/msc024-condition-witnesses`** — [How GD4 checks a loop condition](Condition-Witnesses) follows `climb(1, 4)` through three updates and one exit. Learn how to replay the certificate and what the induction covers.
 
 **Unreleased on `verification/msc024-cross-projection`** — [Branch decisions and cleanup](Cross-Projection) explains why a compound-literal assignment now prints `123` and how to replay the signed and unsigned comparison checks.
