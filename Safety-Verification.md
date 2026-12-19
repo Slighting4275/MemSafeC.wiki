@@ -4,6 +4,12 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+[GD4 condition witnesses](Condition-Witnesses) passed all nine local gates with zero omissions at `adac849`. All 269 borrowing decisions and 2,928 code-generation comparisons matched GD3. The release reporter returned 1 and Make returned 2 because same-source physical evidence is incomplete. Independent external review remains open.
+
+The separate legacy suites reported zero failures and four unsupported groups for `make test`, three for `make pre-tag`. With the archived corpus, `make verify-saved-decisions` matched 261 encodings, 57 expected diagnostics and three unsupported native wide-integer cases. The strict encoding gate still requires all 321 cases to encode.
+
+## Earlier GD3 measurements
+
 [GD3 on `verification/msc024-cross-projection`](Cross-Projection) passed all nine gates with zero omissions at `3a43d8e`. All 269 borrowing decisions and 2,928 code-generation comparisons matched GD2. Physical qualification remains pending. The reporter returned 1 and Make returned 2.
 
 ## Earlier GD1 measurements

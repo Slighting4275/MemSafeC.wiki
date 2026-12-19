@@ -1,5 +1,7 @@
 # How MemSafeC checks branch decisions and cleanup
 
+[GD4 condition witnesses](Condition-Witnesses) extend these checks to repeated evaluations of the same source expression and a loop whose optimized test changes position.
+
 GD3 is available on `verification/msc024-cross-projection`. The examples below use implementation `3a43d8e`. Run the checks from the source repository with Fil-C 0.687 at `/opt/fil/bin/filcc`.
 
 ```console

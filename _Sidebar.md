@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [Loop conditions and witness replay](Condition-Witnesses)
 - [Branch decisions and cleanup](Cross-Projection)
 - [Assignment order and scalar initialization](General-Derivation)
 - [Assignment order and primitive refinement](Primitive-Refinement)
