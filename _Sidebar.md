@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD12 arena release and partial failures](Arena-Release-Authority)
 - [GD10 reference substitution](Destructor-Reference-Substitution)
 - [GD9 storage correspondence](Storage-Correspondence)
 - [Why cleanup keeps a borrow live](Hidden-Cleanup-Reads)

@@ -4,6 +4,12 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+GD12 passed all nine local gates with zero omissions at `d0323a4`. Independent replay matched 512 reset and free decisions. A scoped Linux file-limit test confirmed that a reported write failure can leave a partial file. All 2,928 historical code-generation comparisons matched. [GD12 replay and proof scope](Arena-Release-Authority) · [Gate report](https://github.com/Slighting4275/MemSafeC/blob/ff851997014bef895082f2309b0eee18987ece29/docs/verification/gd12/gates.json)
+
+MSC-024 remains partial. Four same-source physical target runs and independent assessment are pending, along with broader lowered caller and runtime failure verification. [GD12 completion matrix](https://github.com/Slighting4275/MemSafeC/blob/ff851997014bef895082f2309b0eee18987ece29/docs/verification/gd12/completion.tsv)
+
+## Earlier MSC-024 results
+
 GD10 passed all nine local gates with zero omissions at `25a7274`. It automatically derives both surviving origin masks required by the guarded destructor copy, verifies the post-cleanup conflict regressions, and extends loop and runtime failure evidence. The 330-byte standalone certificate rejected 661 malformed inputs. All 321 historical saved decisions and 2,928 code-generation comparisons matched. [GD10 replay and proof scope](Destructor-Reference-Substitution) · [Gate report](https://github.com/Slighting4275/MemSafeC/blob/15e53f57a046261196d229ae878c655edea37d02/docs/verification/gd10/gates.json)
 
 MSC-024 remains partial. The release reporter returned 1 and Make returned 2 because same-source physical qualification is pending. Linux x86-64 ran on hardware, Linux AArch64 under QEMU and Windows x86-64 under Wine. Both macOS architectures were cross-built. Complete runtime service correspondence and independent external review remain open. [Original acceptance requirements](https://github.com/Slighting4275/MemSafeC/blob/15e53f57a046261196d229ae878c655edea37d02/docs/verification/gd10/completion.tsv)
