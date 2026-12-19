@@ -12,7 +12,7 @@ Each iteration prints the arena value twice and then prints `9`. The three-itera
 
 ## A failed write can leave visible bytes
 
-The Linux probe writes seven bytes to a fresh file under a limit applied only to the child process.
+The GD12 Linux probe wrote seven bytes to a fresh file under a limit applied only to the child process. GD13 corrected the three-byte result so both backends return 3. [GD13 results](Partial-Writes-and-Cleanup)
 
 | File size limit | Native Linux | Generated C | Resulting file |
 |---:|---|---|---|

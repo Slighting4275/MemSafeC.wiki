@@ -4,9 +4,11 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
-GD12 passed all nine local gates with zero omissions at `d0323a4`. Independent replay matched 512 reset and free decisions. A scoped Linux file-limit test confirmed that a reported write failure can leave a partial file. All 2,928 historical code-generation comparisons matched. [GD12 replay and proof scope](Arena-Release-Authority) · [Gate report](https://github.com/Slighting4275/MemSafeC/blob/ff851997014bef895082f2309b0eee18987ece29/docs/verification/gd12/gates.json)
+GD13 passed all nine local gates with zero omissions at `81eda1e`. It corrected the three-byte Linux short-write result and executed the retained arena destructor body in the native LIR replay. Both review archives reconstructed byte-for-byte and passed independent local replay. [GD13 replay and proof scope](Partial-Writes-and-Cleanup) · [Gate report](https://github.com/Slighting4275/MemSafeC/blob/f383d0375dd5ee2ca7c7a8e8f229ebcfebfd0e72/docs/verification/gd13/gates.json)
 
-MSC-024 remains partial. Four same-source physical target runs and independent assessment are pending, along with broader lowered caller and runtime failure verification. [GD12 completion matrix](https://github.com/Slighting4275/MemSafeC/blob/ff851997014bef895082f2309b0eee18987ece29/docs/verification/gd12/completion.tsv)
+GD12 passed all nine local gates with zero omissions at `d0323a4`. Independent replay matched 512 reset and free decisions. A scoped Linux file-limit test confirmed that a reported write failure can leave a partial file. All 2,928 historical code-generation comparisons matched. [GD12 replay and proof scope](Arena-Release-Authority) · [GD12 gate report](https://github.com/Slighting4275/MemSafeC/blob/ff851997014bef895082f2309b0eee18987ece29/docs/verification/gd12/gates.json)
+
+MSC-024 remains partial. Four same-source physical target runs and independent assessment are pending, along with broader lowered caller and runtime failure verification. [GD13 completion matrix](https://github.com/Slighting4275/MemSafeC/blob/f383d0375dd5ee2ca7c7a8e8f229ebcfebfd0e72/docs/verification/gd13/completion.tsv)
 
 ## Earlier MSC-024 results
 
