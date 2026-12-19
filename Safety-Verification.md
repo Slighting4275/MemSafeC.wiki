@@ -4,6 +4,10 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+[GD3 on `verification/msc024-cross-projection`](Cross-Projection) passed all nine gates with zero omissions at `3a43d8e`. All 269 borrowing decisions and 2,928 code-generation comparisons matched GD2. Physical qualification remains pending. The reporter returned 1 and Make returned 2.
+
+## Earlier GD1 measurements
+
 [Implementation `0b9c208`](General-Derivation) passed all nine gates with zero omitted cases. The validation reporter returned 1 and Make returned 2 because physical target evidence for the same commit is incomplete. Linux x86-64 ran on hardware, Linux AArch64 under QEMU and Windows x86-64 under Wine. Both macOS targets were cross-built only.
 
 [General derivation](General-Derivation) checks active scalar locals at 601 points in 11 function graphs. All 2,928 historical code-generation comparisons matched the parent. Two clean source builds replayed the certificates. Host compiler binaries still vary across builds.
@@ -19,6 +23,8 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 Run the following from a clean checkout with Fil-C installed at `/opt/fil/bin/filcc`.
 
 ```console
+make verify-filc-policy verify-gd3
+make verify-gd2
 make verify-general-derivation
 make verify-primitive-refinement
 make verify-frontend-simulation

@@ -6,6 +6,8 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
+**Unreleased on `verification/msc024-cross-projection`** — [Branch decisions and cleanup](Cross-Projection) explains why a compound-literal assignment now prints `123` and how to replay the signed and unsigned comparison checks.
+
 **On main, unreleased** — [Assignment order and scalar initialization](General-Derivation) walks through the three assignments that print `123456789` and explains how the checker follows a local across branches and cleanup.
 
 [Primitive refinement](Primitive-Refinement) covers direct and cast subscript calls. Both backends print `123456` for that example.

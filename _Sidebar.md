@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [Branch decisions and cleanup](Cross-Projection)
 - [Assignment order and scalar initialization](General-Derivation)
 - [Assignment order and primitive refinement](Primitive-Refinement)
 - [Deferred reads and frontend simulation](Frontend-Simulation)
