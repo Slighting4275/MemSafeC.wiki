@@ -1,5 +1,7 @@
 # When can a parent write again?
 
+Next, see [why cleanup keeps a borrow live](Hidden-Cleanup-Reads) when the last read happens in a destructor or deferred operation.
+
 In [collect](https://github.com/Slighting4275/MemSafeC/blob/9ef9c0cb9f5095e965870d1e4d0aca4596b52e2d/verification/gd7.sc), the mutable pointer `p` points to `r.tag`. Two fields hold shared references to that integer. Each loop iteration executes these assignments in order.
 
 ```c
