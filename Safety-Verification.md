@@ -4,6 +4,8 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+[GD18](Destructor-Helper-Calls) checks exported references after temporary region storage is freed. All nine local gates passed on `a7824e8`. Complete caller coverage and physical qualification remain open.
+
 [GD17](Destructor-Transfer-Checks) passed all nine local gates with zero omissions on `b254bea`. All 321 saved decisions matched GD16. The two helper laws hold for represented rows. Complete caller coverage, general release authority, four physical target runs and independent assessment remain open.
 
 [GD16](Repeated-Arena-Allocations) passed all nine local gates with zero omissions on `773f444`. It preserves older references across repeated arena allocations and proves that alignment padding fits the reserved space. The walkthrough covers the production regression and independent certificate replay.

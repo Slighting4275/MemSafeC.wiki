@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD18 destructor helper calls](Destructor-Helper-Calls)
 - [GD17 destructor transfer checks](Destructor-Transfer-Checks)
 - [GD16 repeated arena allocations](Repeated-Arena-Allocations)
 - [GD15 storage and stream proofs](Storage-and-Stream-Proofs)
