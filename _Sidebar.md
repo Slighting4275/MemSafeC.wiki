@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD19 nested destructor transfers](Nested-Destructor-Transfers)
 - [GD18 destructor helper calls](Destructor-Helper-Calls)
 - [GD17 destructor transfer checks](Destructor-Transfer-Checks)
 - [GD16 repeated arena allocations](Repeated-Arena-Allocations)

@@ -6,7 +6,9 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
-**Unreleased on `main`** — [GD18 destructor helper calls](Destructor-Helper-Calls) shows why a correct program output can hide a missing reference transfer.
+**Unreleased on `main`** — [GD19 nested destructor transfers](Nested-Destructor-Transfers) traces a reference through a chain of pointers and shows how to check the recorded copy.
+
+[GD18 destructor helper calls](Destructor-Helper-Calls) explains how the compiler follows writes and returned references across helper calls.
 
 Follow [GD17 destructor transfer checks](Destructor-Transfer-Checks) to trace a reference through two copies and learn why the borrow checker keeps the first invalidation record.
 
