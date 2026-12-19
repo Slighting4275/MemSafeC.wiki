@@ -4,13 +4,15 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+GD15 passed all nine local gates with zero omissions on `8c61e71`. The checks cover disjoint storage intervals, weak updates, cleanup demand and stream ownership across descriptor reuse. All 321 saved decisions matched GD14. [Replay the checks](Storage-and-Stream-Proofs) · [Gate results](https://github.com/Slighting4275/MemSafeC/blob/7c0429cb9a376333146246b56476fc27fb8be1a2/docs/verification/gd15/gates.json)
+
 GD14 passed all nine local gates with zero omissions on `24d21b4`. The compiler now tracks the old destructor’s effects after the replacement store. The example printed `199299399` on Linux x86-64, under AArch64 QEMU and under Windows Wine. The two macOS targets were cross-built. [GD14 walkthrough](Projected-Overwrite-Cleanup) · [Gate results](https://github.com/Slighting4275/MemSafeC/blob/e224e806f74d716dee3760a4bf3093906c710e20/docs/verification/gd14/gates.json)
 
 GD13 passed all nine local gates with zero omissions at `81eda1e`. It corrected the three-byte Linux short-write result and executed the retained arena destructor body in the native LIR replay. Both review archives reconstructed byte-for-byte and passed independent local replay. [GD13 replay and proof scope](Partial-Writes-and-Cleanup) · [Gate report](https://github.com/Slighting4275/MemSafeC/blob/f383d0375dd5ee2ca7c7a8e8f229ebcfebfd0e72/docs/verification/gd13/gates.json)
 
 GD12 passed all nine local gates with zero omissions at `d0323a4`. Independent replay matched 512 reset and free decisions. A scoped Linux file-limit test confirmed that a reported write failure can leave a partial file. All 2,928 historical code-generation comparisons matched. [GD12 replay and proof scope](Arena-Release-Authority) · [GD12 gate report](https://github.com/Slighting4275/MemSafeC/blob/ff851997014bef895082f2309b0eee18987ece29/docs/verification/gd12/gates.json)
 
-MSC-024 remains partial. Proving that every release receives valid arguments and that all runtime failures preserve safety remains open. Physical runs on Linux AArch64, Windows x86-64 and both macOS architectures, plus independent assessment, are pending. [GD14 qualification record](https://github.com/Slighting4275/MemSafeC/blob/e224e806f74d716dee3760a4bf3093906c710e20/docs/verification/gd14/report.md)
+MSC-024 remains partial. The compiler still needs a general proof that each release has valid arguments and that every applicable runtime failure preserves safety. Physical runs on Linux AArch64, Windows x86-64 and both macOS architectures, plus independent assessment, remain pending. [GD15 qualification record](https://github.com/Slighting4275/MemSafeC/blob/7c0429cb9a376333146246b56476fc27fb8be1a2/docs/verification/gd15/report.md)
 
 ## Earlier MSC-024 results
 

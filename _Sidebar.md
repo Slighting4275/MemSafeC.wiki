@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD15 storage and stream proofs](Storage-and-Stream-Proofs)
 - [GD14 overwrite cleanup](Projected-Overwrite-Cleanup)
 - [GD13 partial writes and cleanup](Partial-Writes-and-Cleanup)
 - [GD12 arena release and partial failures](Arena-Release-Authority)
