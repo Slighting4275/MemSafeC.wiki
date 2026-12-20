@@ -101,3 +101,5 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 ## Repositories
 - **GitHub:** https://github.com/Slighting4275/MemSafeC
 - **GitLab:** https://gitlab.com/Slighting4275/MemSafeC
+
+* [[Indexed interner storage (GD22)|Interner-Invariant]]
