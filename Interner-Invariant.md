@@ -7,3 +7,5 @@ The production interner theorem remains open. In particular, preprocessing token
 Run `make -j6 verify-interner-invariant` with Fil-C 0.687. The two GD22 certificates replayed independently, with 24 and 648 negative derivations refused. All nine local qualification gates passed on implementation `4afc1783831576950d2b76b64552ec6562dbd4ea`.
 
 See the [GD22 qualification report](https://github.com/Slighting4275/MemSafeC/blob/main/docs/verification/gd22/report.md) and [independent replay instructions](https://github.com/Slighting4275/MemSafeC/blob/main/docs/verification/gd22/review.md).
+
+[GD23 interner probe loop](Interner-Probe-Loop) builds on these results with an independent proof of the lookup loop under an explicit storage contract.

@@ -4,6 +4,8 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+[GD23](Interner-Probe-Loop) completes the production interner probe loop under its storage contract. All nine local gates passed. Caller proofs and universal scope-entry qualification remain open.
+
 [GD19](Nested-Destructor-Transfers) restores missing copies through nested fields. All nine local gates passed on `18f023e`. The 92 conditional whole-function checks leave two strict helper assumptions open. No production primitive has universal qualification yet.
 
 [GD18](Destructor-Helper-Calls) checks exported references after temporary region storage is freed. All nine local gates passed on `a7824e8`. Complete caller coverage and physical qualification remain open.
