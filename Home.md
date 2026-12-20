@@ -113,3 +113,5 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 * [[Indexed interner storage (GD22)|Interner-Invariant]]
 
 [GD25 private bindgen initialization](Private-Bindgen-Initialization) covers all six initializer orders and records the remaining caller obligations.
+
+**GD28** — [Private bindgen spelling](Private-Bindgen-Spelling) covers full-width token coordinates, iterative type emission and the remaining recursive lifetime obligations.

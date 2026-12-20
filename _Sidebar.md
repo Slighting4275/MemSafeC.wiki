@@ -44,3 +44,5 @@
 - [M18 Irregular Integer Optimization](M18-Irregular-Integer-Optimization)
 - [M19 Mach-O Checked Argv](M19-Mach-O-Checked-Argv)
 - [Diagnostics](Diagnostics)
+
+- [GD28 private bindgen spelling](Private-Bindgen-Spelling)
