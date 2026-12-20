@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD21 typed storage and allocation provenance](Storage-Provenance)
 - [GD20 frontend scope entry](Frontend-Scope-Entry)
 - [GD19 nested destructor transfers](Nested-Destructor-Transfers)
 - [GD18 destructor helper calls](Destructor-Helper-Calls)

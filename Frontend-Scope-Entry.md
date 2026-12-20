@@ -13,3 +13,5 @@ make -j6 verify-filc-policy verify-universal-scope-entry
 The replay checks the conditional certificate. All nine local gates passed on implementation `2539d762ceffa9d5cb52bd2f4a0aeae6199db79d`. Same-source physical qualification and independent external assessment remain open.
 
 [GD20 qualification report](https://github.com/Slighting4275/MemSafeC/blob/main/docs/verification/gd20/report.md)
+
+GD21 extends these checks with typed storage and tag publication. [Typed storage and allocation provenance](Storage-Provenance)
