@@ -119,3 +119,5 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 **GD28** — [Private bindgen spelling](Private-Bindgen-Spelling) covers full-width token coordinates, iterative type emission and the remaining recursive lifetime obligations.
 
 **GD30** — [Private bindgen recursive frames](Private-Bindgen-Recursive-Frames) covers populated temporary scanning, conditional parent preservation and the open caller theorem.
+
+* [[Private bindgen joint induction (GD32)|Private-Bindgen-Joint-Induction]]

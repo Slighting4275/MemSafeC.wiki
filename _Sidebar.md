@@ -48,3 +48,5 @@
 - [Diagnostics](Diagnostics)
 
 - [GD28 private bindgen spelling](Private-Bindgen-Spelling)
+
+* [[Private bindgen joint induction (GD32)|Private-Bindgen-Joint-Induction]]
