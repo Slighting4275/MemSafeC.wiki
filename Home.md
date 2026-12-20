@@ -107,3 +107,5 @@ v11.0.0 completed M11 with read-only unwind tables and opt-in DWARF 4 on native 
 - **GitLab:** https://gitlab.com/Slighting4275/MemSafeC
 
 * [[Indexed interner storage (GD22)|Interner-Invariant]]
+
+[GD25 private bindgen initialization](Private-Bindgen-Initialization) covers all six initializer orders and records the remaining caller obligations.
