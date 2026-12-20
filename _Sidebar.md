@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD24 interner caller composition](Interner-Caller-Composition)
 - [GD23 interner probe loop](Interner-Probe-Loop)
 - [GD21 typed storage and allocation provenance](Storage-Provenance)
 - [GD20 frontend scope entry](Frontend-Scope-Entry)

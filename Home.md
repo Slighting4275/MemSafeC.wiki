@@ -6,6 +6,8 @@ The current release, **v20.0.2**, provides a source archive that builds a compil
 
 **v20.0.1** fixes cleanup after moving an owned field out of a temporary struct. Both backends drop the remaining fields once at the end of the full expression. [Changelog](https://github.com/Slighting4275/MemSafeC/blob/main/CHANGELOG.md)
 
+**GD24** — [Interner caller composition](Interner-Caller-Composition) covers both probe-loop entrances under explicit contracts and adds a verified preprocessing spelling component.
+
 **GD23** — [Interner probe loop](Interner-Probe-Loop) verifies the production lookup loop under an explicit storage contract.
 
 **GD21** — [Typed storage and allocation provenance](Storage-Provenance) covers tag publication, declaration vectors and conditional replay.
