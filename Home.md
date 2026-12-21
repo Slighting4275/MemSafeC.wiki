@@ -2,6 +2,8 @@
 
 MemSafeC is a standalone compiler for **Safe C23**, a checked dialect of ISO C23. The compiler is written in C23 and built with Fil-C.
 
+**GD35** — [What bindgen needs after a macro returns](Bindgen-Input-Descriptors) uses a two-line header to explain how a verifier can track every token and still miss the stack length.
+
 **GD31** — [Memory ownership during token pasting](Private-Bindgen-Heap-Logic) follows two variadic macro calls through the preprocessor and explains which recursive caller guarantees remain open.
 
 **GD27** — [Private bindgen macro expansion](Private-Bindgen-Macro-Expansion) explains why a failed expansion can leave a marked cache and how both callers avoid reading the partial result.

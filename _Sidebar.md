@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD35 bindgen input descriptors](Bindgen-Input-Descriptors)
 - [GD31 memory ownership during token pasting](Private-Bindgen-Heap-Logic)
 - [GD30 private bindgen recursive frames](Private-Bindgen-Recursive-Frames)
 - [GD27 private bindgen macro expansion](Private-Bindgen-Macro-Expansion)

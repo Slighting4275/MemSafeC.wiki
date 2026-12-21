@@ -4,6 +4,8 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+[GD35](Bindgen-Input-Descriptors) checks the caller's input descriptor at all eight successful and seven failed-path cleanup observations. Both paste loops have a conditional proof of operand positions. Complete coverage of live objects and the permissions needed to overwrite an operand remain open.
+
 [GD27](Private-Bindgen-Macro-Expansion) checks five outcomes of recursive macro argument expansion. The [initialization](Private-Bindgen-Initialization) and [root lexer](Private-Bindgen-Lexer) checks still pass. The full private route remains open across nested storage changes, parsing and final use.
 
 [GD23](Interner-Probe-Loop) completes the production interner probe loop under its storage contract. All nine local gates passed. Caller proofs and universal scope-entry qualification remain open.
