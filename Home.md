@@ -2,6 +2,8 @@
 
 MemSafeC is a standalone compiler for **Safe C23**, a checked dialect of ISO C23. The compiler is written in C23 and built with Fil-C.
 
+**GD41** — [Recursive argument ownership](Recursive-Argument-Ownership) follows nested descriptor loans and restoration under explicit service contracts.
+
 **GD40** — [Bindgen argument retirement](Bindgen-Argument-Retirement) follows a cached token through cleanup and resumption.
 
 **GD37** — [Bindgen argument preservation](Bindgen-Argument-Preservation) follows a collected token through storage changes and explains the remaining spelling and suspended caller obligations.
