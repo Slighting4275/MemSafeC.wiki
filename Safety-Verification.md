@@ -4,6 +4,8 @@ The Fil-C-only validation plan tracks 28 permanent safety invariants. Ten have e
 
 ## Current development results
 
+[GD40](Bindgen-Argument-Retirement) checks argument retirement and resumption for two restricted production families. All 27 required gate executions passed across three builds, along with the seven separate safety checks. General recursive ownership and full platform qualification remain open.
+
 [GD35](Bindgen-Input-Descriptors) checks the caller's input descriptor at all eight successful and seven failed-path cleanup observations. Both paste loops have a conditional proof of operand positions. Complete coverage of live objects and the permissions needed to overwrite an operand remain open.
 
 [GD27](Private-Bindgen-Macro-Expansion) checks five outcomes of recursive macro argument expansion. The [initialization](Private-Bindgen-Initialization) and [root lexer](Private-Bindgen-Lexer) checks still pass. The full private route remains open across nested storage changes, parsing and final use.

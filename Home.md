@@ -2,6 +2,8 @@
 
 MemSafeC is a standalone compiler for **Safe C23**, a checked dialect of ISO C23. The compiler is written in C23 and built with Fil-C.
 
+**GD40** — [Bindgen argument retirement](Bindgen-Argument-Retirement) follows a cached token through cleanup and resumption.
+
 **GD37** — [Bindgen argument preservation](Bindgen-Argument-Preservation) follows a collected token through storage changes and explains the remaining spelling and suspended caller obligations.
 
 **GD35** — [What bindgen needs after a macro returns](Bindgen-Input-Descriptors) uses a two-line header to explain how a verifier can track every token and still miss the stack length.
