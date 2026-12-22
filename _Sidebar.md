@@ -4,6 +4,7 @@
 - [Architecture](Architecture)
 - [Safety Model](Safety-Model)
 - [Safety Verification](Safety-Verification)
+- [GD44 forward and backward ownership](Forward-Backward-Ownership)
 - [GD43 scheduled token ownership](Scheduled-Token-Ownership)
 - [GD42 generated macro spelling](Generated-Macro-Spelling)
 - [GD41 recursive argument ownership](Recursive-Argument-Ownership)
