@@ -2,6 +2,7 @@
 
 MemSafeC is a standalone compiler for **Safe C23**, a checked dialect of ISO C23. The compiler is written in C23 and built with Fil-C.
 
+**GD43** — [Scheduled token ownership](Scheduled-Token-Ownership) follows restricted rescan occurrences into raw arguments and records the open original theorem and qualification.
 **GD42** — [Generated macro spelling](Generated-Macro-Spelling) compares three ways to produce `widz` and shows which bytes the caller can still read after scanner cleanup.
 
 **GD41** — [Recursive argument ownership](Recursive-Argument-Ownership) follows nested descriptor loans and restoration under explicit service contracts.
